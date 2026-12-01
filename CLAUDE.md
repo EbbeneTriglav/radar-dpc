@@ -179,6 +179,8 @@ giornaliero nel repo `dati_idro` (SIR non ha API CORS).
   livello. Decisione presa con pochi giorni di verifica: rivederla con `forecast_verification.csv` dopo 3–4 settimane.
   Prima revisione 03/11/2026 (06/10–02/11): MAE simile a MET, 11 notifiche confermate solo da ICON-CH1 (circa 4 giuste,
   4 falsi allarmi di cui 3 a Cepina il 20/10, 3 dubbie). Campione piccolo: nessuna modifica, rivedere a fine 11/2026.
+  Revisione fine 11/2026 (report novembre): Panna 8/11 confermate con la sola ICON-CH1 (2 dubbie, 1 no), Ruspino e
+  Cepina nessun caso → l'utente decide di TENERLA (01/12/2026). Prossima revisione a fine inverno.
 - **Pluviometri ARPA in Previsioni**: `ground_daily.py` (workflow `ground-daily.yml`, ogni 3h) scrive `ground_daily.csv`
   (totali giorno UTC + n_obs/expected_obs). La pagina usa quello e chiama Socrata live solo se l'archivio ha buchi:
   dal browser Socrata risponde spesso **HTTP 429** (chiamate anonime limitate) → prima tutti i giorni erano "n.d.".
@@ -229,6 +231,10 @@ giornaliero nel repo `dati_idro` (SIR non ha API CORS).
   Dal datacenter il fetch dà 403 (funziona da browser). Da Actions: HTTP 429 frequenti sulle chiamate anonime →
   `_socrata_get` ritenta; secret opzionale `SOCRATA_APP_TOKEN`. Il dataset si riempie con ritardo: `ground_collect`
   ricontrolla per 72 h le finestre con < 95% delle misure.
+- **Neve a Cepina** (`snow_collect.py`, dal 01/12/2026): il pluviometro Oga 8010 NON misura la neve. HS 8009 + T 8008
+  → `cepina_snow_hourly.csv` e `ground_snow_daily.csv`; `ptot_mm_stima = max(pluviometro, SWE)` (densità Hedstrom-Pomeroy,
+  HN = crescite HS ≥ 3 cm con T ≤ 2 °C, valore minimo). HS spento d'estate: se manca e Tmedia ≥ 5 °C ptot = pluviometro
+  (`ptot_method=solo_pluviometro`). Sempre etichettato "stima"; non entra in allerte, episodi o MIT.
 - **jsdom**: le `let` top-level non sono su `dom.window`; per leggerle nei test
   esporre con `window.x = x` in coda agli script valutati.
 - **Mock Leaflet nei test**: includere `circleMarker`, `bindPopup`, `bindTooltip`,

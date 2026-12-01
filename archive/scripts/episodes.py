@@ -165,6 +165,50 @@ def attach_mch(eps, mch):
             ep['mch_cov'] = min(100, round(100 * len(fr) / exp))
 
 
+SNOW_AREAS = ('cepina',)   # stazioni con sensore neve archiviato da snow_collect.py
+SNOW_COVER_MIN = 0.9
+SNOW_T_NO_SNOW = 5.0       # stessa assunzione di snow_collect.py (HS spento d'estate)
+
+
+def load_snow(area):
+    """Righe orarie di <area>_snow_hourly.csv (snow_collect.py): {ora_inizio: (swe|None, t|None)}."""
+    out = {}
+    for r in read_csv(DATA / f'{area}_snow_hourly.csv'):
+        try:
+            t = ts(r['ts_utc'])
+        except (KeyError, ValueError):
+            continue
+        swe = float(r['swe_mm_stima']) if r.get('swe_mm_stima') not in (None, '') else None
+        tc = float(r['t_c']) if r.get('t_c') not in (None, '') else None
+        out[t] = (swe, tc)
+    return out
+
+
+def attach_snow(eps, snow):
+    """STIMA neve -> acqua nella finestra del pluviometro (ore che la toccano).
+    snow_swe_mm_stima solo se >= 90% delle ore ha HS; ptot = max(pluviometro, SWE).
+    Colonne solo informative: non cambiano episodi, fonte, MIT o allerte."""
+    for ep in eps:
+        s = ep['start'] - timedelta(minutes=GAUGE_PRE_MIN)
+        e = ep['end'] + timedelta(minutes=GAUGE_POST_MIN)
+        h = s.replace(minute=0, second=0, microsecond=0)
+        hours = []
+        while h < e:
+            hours.append(h)
+            h += timedelta(hours=1)
+        vals = [snow.get(x) for x in hours]
+        swe = [v[0] for v in vals if v and v[0] is not None]
+        temps = [v[1] for v in vals if v and v[1] is not None]
+        g = ep.get('gauge_mm')
+        if hours and len(swe) >= SNOW_COVER_MIN * len(hours):
+            ep['snow_swe_mm'] = sum(swe)
+            if g is not None:
+                ep['ptot_mm'], ep['ptot_method'] = max(g, ep['snow_swe_mm']), 'pluviometro+neve'
+        elif (g is not None and not swe and hours and len(temps) >= SNOW_COVER_MIN * len(hours)
+              and sum(temps) / len(temps) >= SNOW_T_NO_SNOW):
+            ep['ptot_mm'], ep['ptot_method'] = g, 'solo_pluviometro'
+
+
 def load_cum3(area):
     out = {}
     for r in read_csv(DATA / f'{area}_cum3.csv'):
@@ -411,7 +455,8 @@ COLS = ['episode_id', 'area_name', 'start_utc', 'end_utc', 'duration_h', 'source
         'gauge_name', 'gauge_mm', 'gauge_type',
         'n_alerts', 'n_storm', 'n_nowcast', 'n_monitor', 'n_forecast',
         'first_alert_utc', 'alert_lead_min', 'forecast_lead_h', 'status',
-        'mch_max_mm', 'mch_mean_mm', 'mch_cov_pct']
+        'mch_max_mm', 'mch_mean_mm', 'mch_cov_pct',
+        'snow_swe_mm_stima', 'ptot_mm_stima', 'ptot_method']
 
 
 def r1(v):
@@ -446,6 +491,8 @@ def ep_row(ep, now):
         'status': 'in corso' if open_ else 'chiuso',
         'mch_max_mm': r1(ep.get('mch_max_mm')), 'mch_mean_mm': r1(ep.get('mch_mean_mm')),
         'mch_cov_pct': ep.get('mch_cov', '') or '',
+        'snow_swe_mm_stima': r1(ep.get('snow_swe_mm')), 'ptot_mm_stima': r1(ep.get('ptot_mm')),
+        'ptot_method': ep.get('ptot_method', ''),
     }
 
 
@@ -472,6 +519,8 @@ def run(sir_local=None, now=None):
         attach_gauge(eps, area, gpts, gcover, sir)
         if area in MCH_AREAS:
             attach_mch(eps, load_mch(area))
+        if area in SNOW_AREAS:
+            attach_snow(eps, load_snow(area))
         all_eps += eps
         print(f'  {area}: {len(eps)} episodi')
     links = attach_alerts(all_eps, events)

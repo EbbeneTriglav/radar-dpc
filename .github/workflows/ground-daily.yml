@@ -5,6 +5,7 @@ name: Pluviometri ARPA e radar MeteoSwiss - totali giornalieri
 # "Too Many Requests" sulle chiamate anonime, o rete aziendale): da GitHub Actions la
 # query funziona, il risultato va in archive/data/ground_daily.csv.
 # Ogni 3 ore: la giornata di oggi resta "parziale" finché non è finita.
+# Cepina: anche neve a terra e precipitazione totale STIMATA (snow_collect.py) in ground_snow_daily.csv.
 
 on:
   schedule:
@@ -21,7 +22,7 @@ concurrency:
 jobs:
   ground:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -31,6 +32,13 @@ jobs:
         env:
           SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}   # opzionale: evita i 429 di ARPA
         run: python archive/scripts/ground_daily.py
+      - name: Neve Oga S.Colombano - precipitazione totale stimata (pioggia + neve)
+        # snow_collect.py: altezza neve (8009) e temperatura (8008) di Cepina, neve fresca e
+        # acqua equivalente STIMATE. Recupera da solo, run dopo run, i mesi mancanti (dal 15/05/2026).
+        continue-on-error: true
+        env:
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+        run: python archive/scripts/snow_collect.py
       - name: Radar MeteoSwiss - totali giornalieri
         continue-on-error: true
         run: python archive/scripts/mch_daily.py
@@ -38,7 +46,7 @@ jobs:
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add archive/data/ground_daily.csv archive/data/mch_daily.csv 2>/dev/null || true
+          git add archive/data/ground_daily.csv archive/data/mch_daily.csv archive/data/ground_snow_daily.csv archive/data/*_snow_hourly.csv 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Nessuna variazione."
           else
