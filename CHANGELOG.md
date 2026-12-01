@@ -3,8 +3,9 @@
 ## 2026-12-01 — Cepina: neve a terra e precipitazione totale STIMATA (pioggia + neve)
 - Il pluviometro di Oga S.Colombano (8010, 2300 m) non misura la neve: storici 1995–2026, giorni con ≥10 cm di neve
   fresca e Tmedia < −2 °C → 0 mm nel 60% dei casi, ~0,15 mm per cm (atteso ~1 mm/cm).
-- Nuovo `snow_collect.py` (step in `ground-daily.yml`, continue-on-error): archivia altezza neve (8009), temperatura
-  (8008) e pluviometro in `cepina_snow_hourly.csv`; stima neve fresca (crescita HS ≥ 3 cm, T ≤ 2 °C), densità
+- Nuovo `snow_collect.py` (step in `ground-daily.yml`, continue-on-error): archivia altezza neve e temperatura della stazione
+  ARPA **Val Pola RTU 004/5** (82, 2114 m, stessa valle: sensori 73 e 26; scelta dell'utente), il pluviometro Oga 8010 e, per
+  confronto, il pluviometro di Val Pola (22) in `cepina_snow_hourly.csv`; stima neve fresca (crescita HS ≥ 3 cm, T ≤ 2 °C), densità
   Hedstrom-Pomeroy e acqua equivalente; totali giorno in `ground_snow_daily.csv` con `ptot_mm_stima = max(pluviometro,
   SWE)`. Backfill automatico all'indietro fino al 15/05/2026 (3 blocchi da 20 giorni per run). Test: `archive/tests/test_snow.py`.
 - `episodes.py`: nuove colonne `snow_swe_mm_stima`, `ptot_mm_stima`, `ptot_method` (solo informative: episodi, fonte,

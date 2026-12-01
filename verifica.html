@@ -532,7 +532,7 @@ function renderEpisodes(){
       // Neve (solo Cepina, snow_collect.py): STIMA dell'acqua della neve fresca che il pluviometro non misura.
       // Mostrata solo se supera il pluviometro; il confronto radar/pluviometro resta sul pluviometro misurato.
       (e.ptot_method==='pluviometro+neve' && e.ptot_mm_stima!=='' && g!=null && +e.ptot_mm_stima>g+0.5
-        ?`<br><span title="Totale STIMATO pioggia + neve = max(pluviometro, acqua della neve fresca da altezza neve e temperatura). Neve stimata ${(+e.snow_swe_mm_stima).toFixed(1)} mm" style="cursor:help;color:#7dd3fc">❄ ${(+e.ptot_mm_stima).toFixed(0)} mm <small>stima con neve</small></span>`:'');
+        ?`<br><span title="Totale STIMATO pioggia + neve = max(pluviometro Oga, acqua della neve fresca da altezza neve e temperatura di Val Pola, 2114 m). Neve stimata ${(+e.snow_swe_mm_stima).toFixed(1)} mm" style="cursor:help;color:#7dd3fc">❄ ${(+e.ptot_mm_stima).toFixed(0)} mm <small>stima con neve</small></span>`:'');
     const ok=g!=null && !shared;
     return `<tr class="ep" data-i="${i}"><td class="tg">▸</td><td>${when}</td><td>${e.area_name}</td><td>${alerts}</td><td>${peak}</td>
       <td>${arpa}</td><td>${sri}</td><td>${mch}</td><td>${dpc}</td><td>${gauge}</td>
