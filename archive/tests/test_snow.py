@@ -54,6 +54,18 @@ rows = S.build_hourly(t0, t0 + timedelta(days=1), [], t_pts, pp_pts)
 d = S.daily_from_hourly('cepina', {r['ts_utc']: r for r in rows}, 'x', '2099-01-01')[0]
 assert d['ptot_mm_stima'] == '', d
 
+# picco falso del sensore (come Cancano 01/12/2026): +70 cm per 2 ore -> nessuna neve
+hs = [20.0] * 6 + [90.0, 90.0] + [20.0] * 6
+assert sum(S.new_snow(S.smooth3(hs), [-5] * len(hs))) == 0
+
+# pluviometro Val Pola (pp2) archiviato a parte, non entra nel totale
+pp2 = [(t0 + timedelta(minutes=10 * k), 0.2) for k in range(144)]
+rows = S.build_hourly(t0, t0 + timedelta(days=1), hs_pts, t_pts, pp_pts, pp2)
+assert rows[0]['pp2_mm'] == '1.2' and rows[0]['n_pp2'] == 6
+d = S.daily_from_hourly('cepina', {r['ts_utc']: r for r in rows}, 'x', '2099-01-01')[0]
+assert d['pp_mm'] == '1.0', d
+assert S.SNOW_SENSORS['cepina']['hs'] == '73' and S.SNOW_SENSORS['cepina']['t'] == '26'
+
 # finestre: refresh + backfill all'indietro fino a BACKFILL_FROM
 now = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
 w = S.windows_to_do({}, now)

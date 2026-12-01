@@ -7,12 +7,16 @@ PERCHE'
   neve: sugli storici 1995-2026, nei giorni con >=10 cm di neve fresca e
   Tmedia < -2 C segna 0 mm nel 60% dei casi e in media ~0,15 mm per cm di neve
   nuova (atteso ~1 mm/cm). In inverno la "pioggia osservata" a Cepina e' quindi
-  molto sottostimata. Qui si archiviano altezza neve (HS, 8009) e temperatura
-  (T, 8008) e si stima l'acqua della neve fresca.
+  molto sottostimata. Qui si archiviano altezza neve e temperatura della
+  stazione neve di riferimento, VALDISOTTO VAL POLA RTU 004/5 (ARPA staz. 82,
+  2114 m, stessa valle: HS 73, T 26; scelta dell'utente 01/12/2026), e si stima
+  l'acqua della neve fresca. Il pluviometro di riferimento resta Oga (8010);
+  quello di Val Pola (22) e' archiviato a parte (pp2) per confronto.
 
 METODO (tutto cio' che segue e' una STIMA, etichettata *_stima nei file)
-  1. HS orario = mediana delle misure dell'ora; poi mediana mobile su 3 ore
-     (toglie il rumore del sensore a ultrasuoni).
+  1. HS orario = mediana delle misure dell'ora; poi mediana mobile su 5 ore
+     (toglie il rumore del sensore a ultrasuoni e i picchi falsi fino a 2 ore,
+     come quelli visti a Cancano il 30/11-01/12/2026).
   2. Neve fresca HN: si segue un riferimento; se HS supera il riferimento di
      almeno NOISE_CM (3 cm, > rumore tipico +-1 cm del sensore) la crescita e' neve nuova (HN += HS - rif, rif = HS); se HS
      scende (assestamento/fusione) il riferimento scende con lui. Crescite con
@@ -32,7 +36,7 @@ METODO (tutto cio' che segue e' una STIMA, etichettata *_stima nei file)
 OUTPUT
   archive/data/<area>_snow_hourly.csv
     ts_utc,hs_cm,t_c,pp_mm,n_hs,n_t,n_pp,hn_cm_stima,rho_kgm3_stima,
-    swe_mm_stima,rho_source
+    swe_mm_stima,rho_source,pp2_mm,n_pp2
   archive/data/ground_snow_daily.csv   (giorno UTC)
     date_utc,area_name,hs_cm_end,t_mean_c,pp_mm,hn_cm_stima,swe_mm_stima,
     ptot_mm_stima,hours_hs,hours_pp,updated_at_utc
@@ -64,7 +68,9 @@ from ground_collect import ARPA_SOLAR, DATA, SOCRATA, _socrata_get, log  # noqa:
 
 # area -> sensori ARPA della stessa stazione
 SNOW_SENSORS = {
-    'cepina': {'name': 'Oga S.Colombano', 'hs': '8009', 't': '8008', 'pp': '8010'},
+    # neve e temperatura: Val Pola (82, 2114 m); pluviometro: Oga (835, 2300 m);
+    # pp2 = pluviometro di Val Pola, solo per confronto (non entra nel totale)
+    'cepina': {'name': 'Val Pola + Oga', 'hs': '73', 't': '26', 'pp': '8010', 'pp2': '22'},
 }
 NOISE_CM = 3.0          # crescita minima di HS (sul riferimento) contata come neve
 T_SNOW_MAX_C = 2.0      # sopra questa T oraria una crescita di HS non e' neve
@@ -80,7 +86,7 @@ BACKFILL_CHUNKS = int(os.environ.get('SNOW_BACKFILL_CHUNKS', '3'))
 BACKFILL_FROM = date.fromisoformat(os.environ.get('SNOW_BACKFILL_FROM', '2026-05-15'))
 
 HOURLY_FIELDS = ['ts_utc', 'hs_cm', 't_c', 'pp_mm', 'n_hs', 'n_t', 'n_pp',
-                 'hn_cm_stima', 'rho_kgm3_stima', 'swe_mm_stima', 'rho_source']
+                 'hn_cm_stima', 'rho_kgm3_stima', 'swe_mm_stima', 'rho_source', 'pp2_mm', 'n_pp2']
 DAILY_FILE = DATA / 'ground_snow_daily.csv'
 DAILY_FIELDS = ['date_utc', 'area_name', 'hs_cm_end', 't_mean_c', 'pp_mm', 'hn_cm_stima',
                 'swe_mm_stima', 'ptot_mm_stima', 'ptot_method', 'hours_hs', 'hours_pp', 'updated_at_utc']
@@ -102,14 +108,17 @@ def _median(xs):
     return None if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
 
 
-def smooth3(hs):
-    """Mediana mobile centrata su 3 ore; None dove l'ora non ha misure."""
-    out = []
+SMOOTH_H = 5
+
+
+def smooth3(hs, k=SMOOTH_H):
+    """Mediana mobile centrata su k ore (default 5); None dove l'ora non ha misure."""
+    out, h = [], k // 2
     for i, v in enumerate(hs):
         if v is None:
             out.append(None)
             continue
-        out.append(_median([x for x in hs[max(0, i - 1):i + 2] if x is not None]))
+        out.append(_median([x for x in hs[max(0, i - h):i + h + 1] if x is not None]))
     return out
 
 
@@ -162,10 +171,10 @@ def hour_key(ts):
     return ts.replace(minute=0, second=0, microsecond=0)
 
 
-def build_hourly(start, end, hs_pts, t_pts, pp_pts):
+def build_hourly(start, end, hs_pts, t_pts, pp_pts, pp2_pts=()):
     """Righe orarie [start, end). start deve includere il warm-up."""
-    b_hs, b_t, b_pp = {}, {}, {}
-    for pts, b in ((hs_pts, b_hs), (t_pts, b_t), (pp_pts, b_pp)):
+    b_hs, b_t, b_pp, b_pp2 = {}, {}, {}, {}
+    for pts, b in ((hs_pts, b_hs), (t_pts, b_t), (pp_pts, b_pp), (pp2_pts, b_pp2)):
         for ts, v in pts:
             b.setdefault(hour_key(ts), []).append(v)
     hours = []
@@ -187,6 +196,8 @@ def build_hourly(start, end, hs_pts, t_pts, pp_pts):
              'pp_mm': f'{sum(pp_ok):.1f}' if pp_ok else '',
              'n_hs': len(b_hs.get(h, [])), 'n_t': len(b_t.get(h, [])), 'n_pp': len(pp_ok),
              'hn_cm_stima': '', 'rho_kgm3_stima': '', 'swe_mm_stima': '', 'rho_source': ''}
+        pp2 = [x for x in b_pp2.get(h, []) if x >= 0]
+        r['pp2_mm'], r['n_pp2'] = (f'{sum(pp2):.1f}' if pp2 else ''), len(pp2)
         if hn[i] is not None:
             rho = rho_fresh(temps[i])
             r['hn_cm_stima'] = f'{hn[i]:.1f}'
@@ -285,11 +296,12 @@ def main():
                 hs = fetch_values(s['hs'], f0, w1)
                 tt = fetch_values(s['t'], f0, w1)
                 pp = fetch_values(s['pp'], f0, w1)
+                pp2 = fetch_values(s['pp2'], f0, w1) if s.get('pp2') else []
             except Exception as exc:
                 log(f'  {area} {w0:%Y-%m-%d}..{w1:%Y-%m-%d}: Socrata non risponde '
                     f'({type(exc).__name__}) - righe esistenti invariate')
                 continue
-            rows = build_hourly(f0, w1, hs, tt, pp)
+            rows = build_hourly(f0, w1, hs, tt, pp, pp2)
             n = 0
             for r in rows:
                 if r['ts_utc'] >= w0.isoformat().replace('+00:00', 'Z'):
