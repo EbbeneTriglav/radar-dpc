@@ -1,5 +1,17 @@
 # CHANGELOG — Piattaforma Web V2 Radar DPC
 
+## 2026-12-01 — Cepina: neve a terra e precipitazione totale STIMATA (pioggia + neve)
+- Il pluviometro di Oga S.Colombano (8010, 2300 m) non misura la neve: storici 1995–2026, giorni con ≥10 cm di neve
+  fresca e Tmedia < −2 °C → 0 mm nel 60% dei casi, ~0,15 mm per cm (atteso ~1 mm/cm).
+- Nuovo `snow_collect.py` (step in `ground-daily.yml`, continue-on-error): archivia altezza neve (8009), temperatura
+  (8008) e pluviometro in `cepina_snow_hourly.csv`; stima neve fresca (crescita HS ≥ 3 cm, T ≤ 2 °C), densità
+  Hedstrom-Pomeroy e acqua equivalente; totali giorno in `ground_snow_daily.csv` con `ptot_mm_stima = max(pluviometro,
+  SWE)`. Backfill automatico all'indietro fino al 15/05/2026 (3 blocchi da 20 giorni per run). Test: `archive/tests/test_snow.py`.
+- `episodes.py`: nuove colonne `snow_swe_mm_stima`, `ptot_mm_stima`, `ptot_method` (solo informative: episodi, fonte,
+  MIT e colonne esistenti invariati, verificato sull'archivio). Verifica: "❄ … stima con neve" e riga nel dettaglio.
+  Previsioni: osservato "Pluviometro + neve (stima)", tessera e colonna (solo Cepina).
+- Nessuna modifica a nowcast, soglie o allerte.
+
 ## 2026-11-04 (b) — Pre-allerta anelli: Ruspino e Scarperia da 10 a 20 mm/h
 - Soglie SRI della "cella in avvicinamento" ora per area (`monitoring.prealert_ring_sri_mmh` in areas.json,
   `ring_sri_thresholds()` in nowcast.py). Ruspino e Scarperia: Liv. 1 a 20 mm/h, Liv. 3 a 25 (tolti 10 e 15).

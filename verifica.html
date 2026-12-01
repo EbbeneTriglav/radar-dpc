@@ -528,7 +528,11 @@ function renderEpisodes(){
     const g=e.gauge_mm!==''?+e.gauge_mm:null;
     const gauge=g==null?dim('non archiviato'):
       `<b style="color:#ec4899${shared?';opacity:.5':''}">${g.toFixed(0)} mm</b> ${dim((e.gauge_name||'').split(' ')[0]+(/giorn/.test(e.gauge_type)?' (giorno)':''))}`+
-      (shared?` <span title="Totale giornaliero condiviso con altri episodi dello stesso giorno: non confrontabile col singolo episodio" style="cursor:help">⚠</span>`:'');
+      (shared?` <span title="Totale giornaliero condiviso con altri episodi dello stesso giorno: non confrontabile col singolo episodio" style="cursor:help">⚠</span>`:'')+
+      // Neve (solo Cepina, snow_collect.py): STIMA dell'acqua della neve fresca che il pluviometro non misura.
+      // Mostrata solo se supera il pluviometro; il confronto radar/pluviometro resta sul pluviometro misurato.
+      (e.ptot_method==='pluviometro+neve' && e.ptot_mm_stima!=='' && g!=null && +e.ptot_mm_stima>g+0.5
+        ?`<br><span title="Totale STIMATO pioggia + neve = max(pluviometro, acqua della neve fresca da altezza neve e temperatura). Neve stimata ${(+e.snow_swe_mm_stima).toFixed(1)} mm" style="cursor:help;color:#7dd3fc">❄ ${(+e.ptot_mm_stima).toFixed(0)} mm <small>stima con neve</small></span>`:'');
     const ok=g!=null && !shared;
     return `<tr class="ep" data-i="${i}"><td class="tg">▸</td><td>${when}</td><td>${e.area_name}</td><td>${alerts}</td><td>${peak}</td>
       <td>${arpa}</td><td>${sri}</td><td>${mch}</td><td>${dpc}</td><td>${gauge}</td>
@@ -558,6 +562,7 @@ function toggleEpisode(tr, e){
       <span>Prima allerta: <b>${lead}</b></span>
       ${e.forecast_lead_h!==''?`<span>Prima allerta forecast: <b>${Math.abs(+e.forecast_lead_h)} h ${+e.forecast_lead_h>=0?'prima':'dopo'}</b> il picco</span>`:''}
       <span>Pluviometro: <b>${e.gauge_name||'—'}</b> ${e.gauge_type?`(${e.gauge_type})`:''}</span>
+      ${e.snow_swe_mm_stima?`<span>Neve fresca (stima, acqua equivalente): <b>${(+e.snow_swe_mm_stima).toFixed(1)} mm</b>${e.ptot_mm_stima!==''?` · totale stimato pioggia + neve <b>${(+e.ptot_mm_stima).toFixed(1)} mm</b>`:''}</span>`:''}
     </div>
     <table class="ep-al"><thead><tr><th>Quando</th><th>Classe</th><th>Livello</th><th>Prodotto</th><th>mm</th><th>Nota</th></tr></thead><tbody>${rows}</tbody></table>
     <button class="btn-sm ep-chart" style="font-size:12px;padding:5px 12px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--bg2,#1e293b);color:var(--text,#e2e8f0);cursor:pointer">📈 Grafico episodio</button>

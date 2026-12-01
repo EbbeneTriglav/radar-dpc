@@ -150,6 +150,7 @@
         <option value="cum3">CUM3 DPC (pluviometri interpolati)</option>
         <option value="arpa">Radar ARPA</option>
         <option value="radmch">Radar MeteoSwiss</option>
+        <option value="ptot">Pluviometro + neve (stima)</option>
       </select>
     </label>
     <span class="pv-status" id="pv-status">Caricamento…</span>
@@ -202,6 +203,7 @@
     <b>CUM3 DPC</b> = pluviometri a terra interpolati (non radar), media sull'area. <b>Radar ARPA</b> = intensità massima sull'area integrata nel tempo (solo Lombardia).
     <b>Radar MeteoSwiss</b> = intensità media sull'area integrata nel tempo (Ruspino e Cepina, archivio dal 22/09/2026; dato di studio, Fonte: MeteoSwiss).
     Pluviometri: Cornalita (Ruspino) e Oga S.Colombano (Cepina) da ARPA Lombardia, totali archiviati ogni 3 ore e integrati dal dato live quando serve e quando ARPA risponde; Monte di Fò (Scarperia, giorno idrologico 09→09 attribuito al giorno precedente). “Parziale” = mancano misure nel giorno: il totale è un minimo.
+    Oga S.Colombano (2300 m) non misura la neve: “Pluviometro + neve (stima)” = max(pluviometro, acqua della neve fresca stimata da altezza neve ARPA e temperatura, densità Hedstrom-Pomeroy). È una stima, non una misura.
     YR oltre ~2,5 giorni arriva a blocchi di 6 ore.
   </div>
 </div>
@@ -216,7 +218,7 @@ const AREAS = {
   ruspino: {lat:45.846446, lon:9.635256, label:'Ruspino', arpa:true, radmch:true, ground:{type:'arpa', id:2278, name:'Cornalita'}},
   scarperia:   {lat:44.0765,   lon:11.306398,label:'Scarperia',   arpa:false,ground:{type:'sir', name:'Monte di Fò',
               url:'https://raw.githubusercontent.com/EbbeneTriglav/dati_idro/main/dati/MonteDiFo_precip_1992-2026.csv'}},
-  cepina:  {lat:46.442772, lon:10.32425, label:'Cepina',  arpa:true, radmch:true, ground:{type:'arpa', id:8010, name:'Oga S.Colombano'}},
+  cepina:  {lat:46.442772, lon:10.32425, label:'Cepina',  arpa:true, radmch:true, snow:true, ground:{type:'arpa', id:8010, name:'Oga S.Colombano'}},
 };
 // Stessi modelli degli script di allerta (forecast_matrix / forecast_ensemble_alert)
 const OM_MODELS = [['icon_seamless','ICON'],['ecmwf_ifs025','ECMWF'],['gfs_seamless','GFS'],
@@ -330,6 +332,21 @@ async function fetchMchDaily(area){
   }catch(e){ /* radar MeteoSwiss opzionale */ }
   return {byDay, partial, mx};
 }
+// Neve (solo Cepina): precipitazione totale STIMATA pioggia + neve da snow_collect.py (ground_snow_daily.csv).
+// Il pluviometro di Oga non misura la neve: ptot = max(pluviometro, acqua della neve fresca stimata da
+// altezza neve e temperatura). Giorno senza stima = n.d., mai zero inventato.
+async function fetchSnowDaily(area){
+  const byDay = {}, swe = {}, method = {};
+  if(!AREAS[area].snow) return {byDay, swe, method};
+  try{
+    for(const r of parseCSV(await getText(RAW+'ground_snow_daily.csv?_='+Date.now())).filter(r=>r.area_name===area)){
+      if(r.ptot_mm_stima!=='') byDay[r.date_utc] = +r.ptot_mm_stima;
+      if(r.swe_mm_stima!=='') swe[r.date_utc] = +r.swe_mm_stima;
+      method[r.date_utc] = r.ptot_method || '';
+    }
+  }catch(e){ /* archivio neve opzionale (creato dal primo run di snow_collect.py) */ }
+  return {byDay, swe, method};
+}
 // Pluviometro ARPA: 1) totali giornalieri archiviati nel repo da ground_daily.py (GitHub Actions
 // raggiunge sempre Socrata); 2) Socrata live dal browser solo per integrare i giorni recenti.
 // Per ogni giorno vince la fonte con più misure. Giorno con misure mancanti → 'parziale', mai zero inventato.
@@ -396,8 +413,9 @@ function sumYR(blocks, from, to){
   for(const b of blocks){ if(b.t0>=from && b.t1<=to){ s+=b.mm; cov+=b.t1-b.t0; } }
   return cov >= (to-from) ? s : null;
 }
-function build(area, models, mch, yr, cum3, arpa, ground, rmch){
+function build(area, models, mch, yr, cum3, arpa, ground, rmch, snow){
   rmch = rmch || {byDay:{}, partial:new Set(), mx:{}};
+  snow = snow || {byDay:{}, swe:{}, method:{}};
   const now = Date.now(), nowH = Math.floor(now/H)*H;
   const today = Math.floor(now/DAY)*DAY;
   const days = [];
@@ -426,6 +444,9 @@ function build(area, models, mch, yr, cum3, arpa, ground, rmch){
       radmch: off<0 && AREAS[area].radmch ? (rmch.byDay[k] ?? null) : null,
       radmchMax: off<0 ? (rmch.mx[k] ?? null) : null,
       radmchPartial: off<0 && rmch.partial.has(k),
+      ptot: off<0 && AREAS[area].snow ? (snow.byDay[k] ?? null) : null,
+      ptotSwe: off<0 ? (snow.swe[k] ?? null) : null,
+      ptotMethod: off<0 ? (snow.method[k] || '') : '',
     });
   }
   // Serie orarie future (da adesso) per cumulata e intensità
@@ -452,10 +473,10 @@ async function loadArea(area){
   try{
     if(!cache[area]){
       const a = AREAS[area];
-      const [models, mch, yr, c3, ar, gr, rm] = await Promise.all([
+      const [models, mch, yr, c3, ar, gr, rm, sn] = await Promise.all([
         fetchEnsemble(a), fetchMeteoSwiss(a), fetchYR(a), fetchCum3Daily(area), fetchArpaDaily(area), fetchGroundDaily(area),
-        fetchMchDaily(area)]);
-      cache[area] = build(area, models, mch, yr, c3, ar, gr, rm);
+        fetchMchDaily(area), fetchSnowDaily(area)]);
+      cache[area] = build(area, models, mch, yr, c3, ar, gr, rm, sn);
     }
     const c = cache[area];
     const nM = Object.keys(c.models).length;
@@ -466,7 +487,8 @@ async function loadArea(area){
     obsSel.querySelector('option[value="arpa"]').disabled = !AREAS[area].arpa;
     obsSel.querySelector('option[value="ground"]').textContent = 'Pluviometro ' + AREAS[area].ground.name;
     obsSel.querySelector('option[value="radmch"]').disabled = !AREAS[area].radmch;
-    if((state.obs==='arpa' && !AREAS[area].arpa) || (state.obs==='radmch' && !AREAS[area].radmch)){ state.obs='ground'; obsSel.value='ground'; }
+    obsSel.querySelector('option[value="ptot"]').disabled = !AREAS[area].snow;
+    if((state.obs==='arpa' && !AREAS[area].arpa) || (state.obs==='radmch' && !AREAS[area].radmch) || (state.obs==='ptot' && !AREAS[area].snow)){ state.obs='ground'; obsSel.value='ground'; }
     renderAll();
   }catch(e){ setStatus('Errore: '+e.message); }
 }
@@ -484,7 +506,8 @@ function renderAll(){
 const obsVal = d => d[state.obs];
 const obsLabel = () => state.obs==='ground' ? 'Pluviometro '+AREAS[state.area].ground.name
                      : state.obs==='cum3' ? 'CUM3 DPC (pluviometri)'
-                     : state.obs==='radmch' ? 'Radar MeteoSwiss (media area)' : 'Radar ARPA';
+                     : state.obs==='radmch' ? 'Radar MeteoSwiss (media area)'
+                     : state.obs==='ptot' ? 'Pluviometro + neve (stima)' : 'Radar ARPA';
 function primaryFut(d){ return state.src==='yr' ? d.yr : state.src==='mch' ? d.mch : d.ens; }
 function primaryColor(){ return cssv(state.src==='yr'?'--s-yr':state.src==='mch'?'--s-mch':'--s-ens'); }
 
@@ -522,6 +545,9 @@ function renderTiles(c){
     t.push(tile(cssv('--s-obs'),'Pluviometro '+AREAS[state.area].ground.name, d.ground, d.groundPartial?'misura a terra · parziale (misure mancanti, non contate come zero)':'misura a terra','sq'));
     t.push(tile(cssv('--s-obs'),'CUM3 DPC', d.cum3, 'pluviometri interpolati, media area','sq'));
     if(AREAS[state.area].arpa) t.push(tile(cssv('--s-obs'),'Radar ARPA', d.arpa, 'max sull\'area','sq'));
+    if(AREAS[state.area].snow) t.push(tile(cssv('--s-obs'),'Pluviometro + neve (stima)', d.ptot,
+      d.ptot==null ? 'nessuna stima (dati neve mancanti)' : d.ptotMethod==='solo_pluviometro' ? 'sensore neve spento, giorno caldo: = pluviometro'
+        : `max(pluviometro, neve fresca${d.ptotSwe!=null?` ${fmtMM(d.ptotSwe)} mm`:''}) · stima`,'sq'));
     if(AREAS[state.area].radmch) t.push(tile(cssv('--s-obs'),'Radar MeteoSwiss', d.radmch,
       d.radmch==null ? 'nessun dato (archivio dal 22/09)' : `media area${d.radmchMax!=null?` · pixel max ${fmtMM(d.radmchMax)} mm`:''}${d.radmchPartial?' · parziale':''}`,'sq'));
     if(show('ens')) t.push(tile(cssv('--s-ens'),'Previsto · Ensemble', d.ens, d.ens!=null?`intervallo ${fmtMM(d.ensMin)}–${fmtMM(d.ensMax)} mm`:''));
@@ -767,6 +793,7 @@ function renderTable(c){
     ['Pluviometro',d=>d.ground==null?null:fmtMM(d.ground)+(d.groundPartial?' *':'')],['CUM3 DPC',d=>d.cum3]];
   if(a.arpa) cols.push(['Radar ARPA',d=>d.arpa]);
   if(a.radmch) cols.push(['Radar MeteoSwiss',d=>d.radmch==null?null:fmtMM(d.radmch)+(d.radmchPartial?' *':'')]);
+  if(a.snow) cols.push(['Pluvio + neve (stima)',d=>d.ptot]);
   cols.push(['Ensemble media',d=>d.ens],['Ens. min',d=>d.ensMin],['Ens. worst-case',d=>d.ensMax],['Più piovoso',d=>d.ensWorst],
             ['YR',d=>d.yr],['MeteoSwiss',d=>d.mch]);
   const cell = v => v==null ? '<td class="na">—</td>' : typeof v==='string' ? `<td>${v}</td>` : `<td>${fmtMM(v)}</td>`;

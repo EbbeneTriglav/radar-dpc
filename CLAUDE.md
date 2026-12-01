@@ -229,6 +229,10 @@ giornaliero nel repo `dati_idro` (SIR non ha API CORS).
   Dal datacenter il fetch dà 403 (funziona da browser). Da Actions: HTTP 429 frequenti sulle chiamate anonime →
   `_socrata_get` ritenta; secret opzionale `SOCRATA_APP_TOKEN`. Il dataset si riempie con ritardo: `ground_collect`
   ricontrolla per 72 h le finestre con < 95% delle misure.
+- **Neve a Cepina** (`snow_collect.py`, dal 01/12/2026): il pluviometro Oga 8010 NON misura la neve. HS 8009 + T 8008
+  → `cepina_snow_hourly.csv` e `ground_snow_daily.csv`; `ptot_mm_stima = max(pluviometro, SWE)` (densità Hedstrom-Pomeroy,
+  HN = crescite HS ≥ 3 cm con T ≤ 2 °C, valore minimo). HS spento d'estate: se manca e Tmedia ≥ 5 °C ptot = pluviometro
+  (`ptot_method=solo_pluviometro`). Sempre etichettato "stima"; non entra in allerte, episodi o MIT.
 - **jsdom**: le `let` top-level non sono su `dom.window`; per leggerle nei test
   esporre con `window.x = x` in coda agli script valutati.
 - **Mock Leaflet nei test**: includere `circleMarker`, `bindPopup`, `bindTooltip`,
