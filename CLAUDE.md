@@ -179,6 +179,8 @@ giornaliero nel repo `dati_idro` (SIR non ha API CORS).
   livello. Decisione presa con pochi giorni di verifica: rivederla con `forecast_verification.csv` dopo 3–4 settimane.
   Prima revisione 03/11/2026 (06/10–02/11): MAE simile a MET, 11 notifiche confermate solo da ICON-CH1 (circa 4 giuste,
   4 falsi allarmi di cui 3 a Cepina il 20/10, 3 dubbie). Campione piccolo: nessuna modifica, rivedere a fine 11/2026.
+  Revisione fine 11/2026 (report novembre): Panna 8/11 confermate con la sola ICON-CH1 (2 dubbie, 1 no), Ruspino e
+  Cepina nessun caso → l'utente decide di TENERLA (01/12/2026). Prossima revisione a fine inverno.
 - **Pluviometri ARPA in Previsioni**: `ground_daily.py` (workflow `ground-daily.yml`, ogni 3h) scrive `ground_daily.csv`
   (totali giorno UTC + n_obs/expected_obs). La pagina usa quello e chiama Socrata live solo se l'archivio ha buchi:
   dal browser Socrata risponde spesso **HTTP 429** (chiamate anonime limitate) → prima tutti i giorni erano "n.d.".
