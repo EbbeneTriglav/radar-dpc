@@ -32,9 +32,10 @@ jobs:
         env:
           SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}   # opzionale: evita i 429 di ARPA
         run: python archive/scripts/ground_daily.py
-      - name: Neve Oga S.Colombano - precipitazione totale stimata (pioggia + neve)
-        # snow_collect.py: altezza neve (8009) e temperatura (8008) di Cepina, neve fresca e
-        # acqua equivalente STIMATE. Recupera da solo, run dopo run, i mesi mancanti (dal 15/05/2026).
+      - name: Neve Cepina (Val Pola) - precipitazione totale stimata (pioggia + neve)
+        # snow_collect.py: altezza neve (73) e temperatura (26) di Val Pola RTU 004/5 (ARPA staz. 82),
+        # pluviometro Oga 8010 e Val Pola 22; neve fresca e acqua equivalente STIMATE.
+        # Recupera da solo, run dopo run, i mesi mancanti (dal 15/05/2026).
         continue-on-error: true
         env:
           SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
