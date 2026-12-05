@@ -164,12 +164,24 @@ giornaliero nel repo `dati_idro` (SIR non ha API CORS).
   altrimenti warning SRT1 dell'area. Ruspino 7 mm/h dal 07/10/2026 (prima 10; backtest ARPA giu–ott: +1 avviso/mese,
   0 falsi, 14/14 episodi ≥20 mm). Cepina 7 e Scarperia 5 (da SRT1). Pre-allerta anelli SRI: `monitoring.prealert_ring_sri_mmh` in areas.json
   (`ring_sri_thresholds()`), default 10/15/25; Ruspino e Scarperia 20/25 dal 04/11/2026 (06/10–03/11 a 10 mm/h: 45% di
-  avvisi senza cella sull'area entro 2h, 33 messaggi per 19 episodi a Ruspino). SRT1 anelli invariato (8/15/20).
+  avvisi senza cella sull'area entro 2h, 33 messaggi per 19 episodi a Ruspino). SRT1 anelli: `monitoring.prealert_ring_srt1_mmh`
+  (`ring_srt1_thresholds()`), default 8/15/20; tutte le aree 15/20 dal 12/2026 (nov-2026: 13 messaggi su 46 dall'SRT1 a 8).
+  Novembre 2026 (03/11–03/12, mese molto piovoso: Monte di Fò ~2,3× la media di novembre 1992–2025): pre-allerte
+  Scarperia 37 messaggi (28 SRI, 9 SRT1), di cui 28 inviati con la "cella sull'area" GIÀ attiva (avviso già partito):
+  solo 4 episodi realmente anticipati. Ruspino 7 messaggi (4 SRT1 a 8 mm/h, 4 a cella già attiva), Cepina 2 (nessuna
+  cella dopo). Dal 12/2026 `_eval_product` NON invia la pre-allerta se `<area>:nowcast:cell_on_area` era attiva al run precedente
+  (livello non marcato attivo: alla fine della cella una nuova cella in arrivo avvisa subito). Stima su novembre: Scarperia 37 → 9, Ruspino 7 → 3.
 - **Pioggia persistente** (`_eval_persistent_rain`, dal 07/10/2026): cumulata MOBILE dell'SRI DPC media area
   (`<area>_sri.csv` + frame del run) sulle ultime N ore, regole in `monitoring.persistent_rain` (Ruspino:
   15 mm/3h warning, 30/6h alarm, 50/12h emergency; backtest CUM3 15/05–07/10: 3,7 / 1,2 / 0,8 al mese). Una
   notifica per run (livello più alto nuovo), riarmo < 50% soglia; email+Telegram (canali dell'area). Con dati mancanti
   la somma è un minimo: sopra soglia scatta comunque, sotto soglia non si valuta se copertura < 80%.
+  Revisione 03/12/2026: a novembre 3 notifiche (12/11 W, 19/11 W e A), nessuna confermata dal pluviometro Cornalita
+  (7,6 / 1,2 / 7,2 mm sulle stesse finestre, soglie 15/15/30) né da CUM3, ARPA o radar MeteoSwiss.
+- **SRI DPC in stagione fredda (Ruspino)**: somma dei giorni UTC con ≥5 mm (pluviometro o SRI), SRI media area / pluviometro
+  Cornalita = 2,5× a novembre 2026 (ottobre 1,3×; radar MeteoSwiss 0,85× e 0,7×). Giorni quasi asciutti al pluviometro con
+  SRI 30–40 mm (01/11 0,0 vs 40,7; 06/11 1,2 vs 32,6). Effetto su "cella sull'area" (ARPA_ROLE 'or') e pioggia persistente:
+  a novembre 8 "celle sull'area" su 12 con pluviometro < 3 mm tra 1h prima e 2h dopo. Causa non verificata (banda brillante?).
 - **Latenza allerte**: il backtest (ott-2026) mostra che il ritardo sul picco a Ruspino è soprattutto
   latenza (run + cron GitHub), non soglia. Non allungare l'intervallo del nowcast oltre 10'.
 - **MeteoSwiss ICON-CH1** (Open-Meteo `meteoswiss_icon_ch1`, oraria, dominio Alpi e dintorni, copre anche Scarperia):
@@ -179,8 +191,12 @@ giornaliero nel repo `dati_idro` (SIR non ha API CORS).
   livello. Decisione presa con pochi giorni di verifica: rivederla con `forecast_verification.csv` dopo 3–4 settimane.
   Prima revisione 03/11/2026 (06/10–02/11): MAE simile a MET, 11 notifiche confermate solo da ICON-CH1 (circa 4 giuste,
   4 falsi allarmi di cui 3 a Cepina il 20/10, 3 dubbie). Campione piccolo: nessuna modifica, rivedere a fine 11/2026.
-  Revisione fine 11/2026 (report novembre): Panna 8/11 confermate con la sola ICON-CH1 (2 dubbie, 1 no), Ruspino e
+  Revisione fine 11/2026 (report novembre): Scarperia 8/11 confermate con la sola ICON-CH1 (2 dubbie, 1 no), Ruspino e
   Cepina nessun caso → l'utente decide di TENERLA (01/12/2026). Prossima revisione a fine inverno.
+  Revisione 03/12/2026 (03/11–03/12): 9 notifiche confermate solo da ICON-CH1, tutte Scarperia (8 forecast 6h, 1 24h):
+  5 giuste, 4 al limite della soglia, 0 falsi (CUM3, SRI, Monte di Fò). forecast_verification 3h (n=268 appaiati):
+  MAE ICON-CH1 0,96 · MET 0,77 · OpenMeteo 4,90 mm; a Scarperia ICON-CH1 1,97 vs MET 1,33. Solo 3 superamenti
+  osservati della soglia 3h: POD/FAR non affidabili.
 - **Pluviometri ARPA in Previsioni**: `ground_daily.py` (workflow `ground-daily.yml`, ogni 3h) scrive `ground_daily.csv`
   (totali giorno UTC + n_obs/expected_obs). La pagina usa quello e chiama Socrata live solo se l'archivio ha buchi:
   dal browser Socrata risponde spesso **HTTP 429** (chiamate anonime limitate) → prima tutti i giorni erano "n.d.".

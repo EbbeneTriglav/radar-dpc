@@ -83,8 +83,9 @@
           <option value="alarm">Liv. 2 (soglia)</option>
           <option value="emergency">Liv. 3 (soglia)</option>
           <option value="forecast">previsione (incl. 24h)</option>
-          <option value="nowcast_">nowcast (SRI/SRT1 live)</option>
+          <option value="nowcast_">pre-allerta anelli 5/10 km (nowcast)</option>
           <option value="storm_">cella su area (SRI/ARPA)</option>
+          <option value="persistent_">pioggia persistente (SRI 3/6/12h)</option>
         </select>
         <select id="filter-days">
           <option value="7">Ultimi 7 giorni</option>
@@ -244,7 +245,7 @@ function filteredEvents() {
   return allEvents.filter(e => {
     if (area && e.area_name !== area) return false;
     if (level) {
-      // 'forecast' (prefisso) include forecast_* e forecast24h_*; 'nowcast_'/'storm_' per prefisso
+      // 'forecast' (prefisso) include forecast_* e forecast24h_*; 'nowcast_'/'storm_'/'persistent_' per prefisso
       const isPrefix = level.endsWith('_') || level === 'forecast';
       if (isPrefix) { if (!(e.level || '').startsWith(level)) return false; }
       else if (e.level !== level) return false;
