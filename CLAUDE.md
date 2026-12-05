@@ -102,9 +102,9 @@ da `episodes.csv`, `episodes_alerts.csv`, `events.csv`, `forecast_verification.c
 **Proxy** (`cloudflare-worker/worker.js`): proxy CORS per i bucket S3 del DPC +
 **watchdog** (`scheduled`, cron Cloudflare ogni 10') che riavvia i workflow
 GitHub fermi. È il livello di recovery affidabile: il cron di GitHub è
-best-effort e slitta/salta; quello di Cloudflare no. Sorvegliati: monitor, nowcast, arpa-collect, forecast-alert e, dal 12/2026,
-forecast-history (90'), ground-daily (200'), forecast-verify (780') con `quiet` (kick senza Telegram): a nov-2026 GitHub
-ne avviava 2–4 run/giorno su 24 (forecast-history) e 2–3 su 8 (ground-daily), nessuno fallito. Va deployato a mano su
+best-effort e slitta/salta; quello di Cloudflare no. Il riavvio dei workflow lo fa il Worker `radar-dpc-scheduler`
+(`cloudflare-worker/worker-scheduler.js`, cron */5, lista `JOBS`); dal 12/2026 anche forecast-history (60') e
+ground-daily (180'), forecast-verify a 720': a nov-2026 GitHub ne avviava 2–4 run/giorno su 24 e 2–3 su 8, nessuno fallito. Va deployato a mano su
 Cloudflare **e** committato qui (i due devono coincidere).
 L'allowlist deve contenere il bucket attuale `s3-prod-dpc-radar.s3.eu-south-1.amazonaws.com`
 (+ pattern `*dpc-radar*`): senza, la mappa live va in 403 (08/10/2026). Unica copia del codice:

@@ -14,7 +14,11 @@ const JOBS = [
   { file: "nowcast.yml",         every: 10,   critical: 240 },   // 10' (latenza allerte, ott-2026)
   { file: "forecast-alert.yml",  every: 120,  critical: 480 },
   { file: "archive-daily.yml",   every: 360,  critical: 900 },
-  { file: "forecast-verify.yml", every: 1440, critical: 2160 },
+  { file: "forecast-verify.yml", every: 720,  critical: 2160 },   // cron 06 e 18 UTC (prima 1440)
+  // Dal 12/2026: il cron GitHub ne salta la maggior parte (nov-2026: forecast-history 2-4 run/giorno su 24,
+  // ground-daily 2-3 su 8, nessun run fallito).
+  { file: "forecast-history.yml", every: 60,  critical: 720 },
+  { file: "ground-daily.yml",     every: 180, critical: 1440 },
 ];
 
 async function gh(path, env, init = {}) {
