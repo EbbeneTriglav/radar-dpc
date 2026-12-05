@@ -67,6 +67,11 @@ const WATCHED_WORKFLOWS = [
   { wf: 'nowcast.yml',        maxAgeMin: 25 },   // ogni 10'
   { wf: 'arpa-collect.yml',   maxAgeMin: 30 },   // ogni 10'
   { wf: 'forecast-alert.yml', maxAgeMin: 165 },  // ogni 2h
+  // Dal 12/2026: workflow di archivio/verifica. Il cron GitHub ne salta la maggior parte (nov-2026:
+  // forecast-history 2-4 run/giorno su 24, ground-daily 2-3 su 8). quiet = niente Telegram per questi kick.
+  { wf: 'forecast-history.yml', maxAgeMin: 90,  quiet: true },  // ogni ora
+  { wf: 'ground-daily.yml',     maxAgeMin: 200, quiet: true },  // ogni 3h
+  { wf: 'forecast-verify.yml',  maxAgeMin: 780, quiet: true },  // 06 e 18 UTC
 ];
 
 async function watchdog(env) {
@@ -92,7 +97,7 @@ async function watchdog(env) {
         const d = await fetch(
           `https://api.github.com/repos/${GH_REPO}/actions/workflows/${w.wf}/dispatches`,
           { method: 'POST', headers, body: JSON.stringify({ ref: 'main' }) });
-        if (d.status === 204) kicked.push(`${w.wf} (fermo da ${Math.round(ageMin)} min)`);
+        if (d.status === 204 && !w.quiet) kicked.push(`${w.wf} (fermo da ${Math.round(ageMin)} min)`);
       }
     } catch (e) { /* singolo workflow: best-effort, si riprova al giro dopo */ }
   }
