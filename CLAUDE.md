@@ -164,11 +164,13 @@ giornaliero nel repo `dati_idro` (SIR non ha API CORS).
   altrimenti warning SRT1 dell'area. Ruspino 7 mm/h dal 07/10/2026 (prima 10; backtest ARPA giu–ott: +1 avviso/mese,
   0 falsi, 14/14 episodi ≥20 mm). Cepina 7 e Scarperia 5 (da SRT1). Pre-allerta anelli SRI: `monitoring.prealert_ring_sri_mmh` in areas.json
   (`ring_sri_thresholds()`), default 10/15/25; Ruspino e Scarperia 20/25 dal 04/11/2026 (06/10–03/11 a 10 mm/h: 45% di
-  avvisi senza cella sull'area entro 2h, 33 messaggi per 19 episodi a Ruspino). SRT1 anelli invariato (8/15/20).
+  avvisi senza cella sull'area entro 2h, 33 messaggi per 19 episodi a Ruspino). SRT1 anelli: `monitoring.prealert_ring_srt1_mmh`
+  (`ring_srt1_thresholds()`), default 8/15/20; tutte le aree 15/20 dal 12/2026 (nov-2026: 13 messaggi su 46 dall'SRT1 a 8).
   Novembre 2026 (03/11–03/12, mese molto piovoso: Monte di Fò ~2,3× la media di novembre 1992–2025): pre-allerte
   Scarperia 37 messaggi (28 SRI, 9 SRT1), di cui 28 inviati con la "cella sull'area" GIÀ attiva (avviso già partito):
   solo 4 episodi realmente anticipati. Ruspino 7 messaggi (4 SRT1 a 8 mm/h, 4 a cella già attiva), Cepina 2 (nessuna
-  cella dopo). Il nowcast non sopprime la pre-allerta quando la cella è già sull'area (proposta aperta, revisione 03/12).
+  cella dopo). Dal 12/2026 `_eval_product` NON invia la pre-allerta se `<area>:nowcast:cell_on_area` era attiva al run precedente
+  (livello non marcato attivo: alla fine della cella una nuova cella in arrivo avvisa subito). Stima su novembre: Scarperia 37 → 9, Ruspino 7 → 3.
 - **Pioggia persistente** (`_eval_persistent_rain`, dal 07/10/2026): cumulata MOBILE dell'SRI DPC media area
   (`<area>_sri.csv` + frame del run) sulle ultime N ore, regole in `monitoring.persistent_rain` (Ruspino:
   15 mm/3h warning, 30/6h alarm, 50/12h emergency; backtest CUM3 15/05–07/10: 3,7 / 1,2 / 0,8 al mese). Una

@@ -63,13 +63,12 @@ SRI_THRESHOLDS = [                 # mm/h istantanea
 ]
 
 
-def ring_sri_thresholds(area):
-    """Soglie SRI della pre-allerta anelli per l'area: `monitoring.prealert_ring_sri_mmh` in areas.json
-    ({livello: mm/h}, livelli ammessi warning/alarm/emergency), altrimenti SRI_THRESHOLDS (10/15/25).
-    Ruspino e Scarperia 20/25 dal 04/11/2026 (troppi avvisi senza cella sull'area a 10 mm/h)."""
-    cfg = (area.get('monitoring') or {}).get('prealert_ring_sri_mmh')
+def _ring_thresholds(area, key, default, name):
+    """Soglie della pre-allerta anelli da `monitoring.<key>` in areas.json ({livello: mm/h}, livelli ammessi
+    warning/alarm/emergency), altrimenti `default`."""
+    cfg = (area.get('monitoring') or {}).get(key)
     if not isinstance(cfg, dict) or not cfg:
-        return SRI_THRESHOLDS
+        return default
     icons = {t['level']: t['icon'] for t in SRI_THRESHOLDS}
     try:
         out = [{'level': lv, 'value': (int(float(v)) if float(v).is_integer() else float(v)), 'icon': icons[lv]}
@@ -77,9 +76,21 @@ def ring_sri_thresholds(area):
     except (TypeError, ValueError):
         out = []
     if not out:
-        log.warning(f"{area.get('label', area.get('name'))}: prealert_ring_sri_mmh non valido, uso 10/15/25")
-        return SRI_THRESHOLDS
+        log.warning(f"{area.get('label', area.get('name'))}: {key} non valido, uso {name}")
+        return default
     return sorted(out, key=lambda t: t['value'])
+
+
+def ring_sri_thresholds(area):
+    """Soglie SRI della pre-allerta anelli: `monitoring.prealert_ring_sri_mmh`, altrimenti SRI_THRESHOLDS (10/15/25).
+    Ruspino e Scarperia 20/25 dal 04/11/2026 (troppi avvisi senza cella sull'area a 10 mm/h)."""
+    return _ring_thresholds(area, 'prealert_ring_sri_mmh', SRI_THRESHOLDS, '10/15/25')
+
+
+def ring_srt1_thresholds(area):
+    """Soglie SRT1 della pre-allerta anelli: `monitoring.prealert_ring_srt1_mmh`, altrimenti SRT1_THRESHOLDS (8/15/20).
+    Tutte le aree 15/20 dal 12/2026 (novembre 2026: 13 pre-allerte su 46 dall'SRT1 a 8 mm/h)."""
+    return _ring_thresholds(area, 'prealert_ring_srt1_mmh', SRT1_THRESHOLDS, '8/15/20')
 
 
 # Soglie di cumulata EVENTO (mm) per gli aggiornamenti in diretta durante un
@@ -1223,7 +1234,7 @@ def process_area(area, archive_dir, writer, state, now_iso, sri_frames, srt1_tif
                 buf_obs['srt1_max'] = round(srt1_stat['max'], 2)
                 buf_obs['srt1_mean'] = round(srt1_stat['mean'], 2)
 
-                was_triggered = _eval_product(area, 'SRT1', SRT1_THRESHOLDS, srt1_stat, geom, buf_km,
+                was_triggered = _eval_product(area, 'SRT1', ring_srt1_thresholds(area), srt1_stat, geom, buf_km,
                               None, centroid, state, now_iso, channels, writer,
                               rcpt_email=rcpt_email, rcpt_tg=rcpt_tg, map_frames=sri_frames)
                 if was_triggered:
@@ -1308,6 +1319,12 @@ def _eval_product(area, product, thresholds, signal, geom, buf_km,
         if signal['max'] >= th['value']:
             hit = th
     if not hit:
+        return False
+    # Cella già sull'area (stato del run precedente): l'avviso email+Telegram è già partito, la pre-allerta non
+    # aggiunge nulla (nov-2026: 28/37 a Scarperia). Il livello NON viene marcato attivo: quando la cella esce,
+    # una nuova cella in arrivo avvisa subito. Dal 12/2026.
+    if (state.get(f"{area['name']}:nowcast:cell_on_area") or {}).get('active'):
+        log.info(f"  nowcast {product}/{hit['level']} buf{buf_km}: cella già sull'area, pre-allerta non inviata")
         return False
 
     key = f"{area['name']}:nowcast:{product}:{buf_km}:{hit['level']}"
