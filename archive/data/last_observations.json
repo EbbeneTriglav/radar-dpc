@@ -4,7 +4,7 @@
   "_last_run_utc": "2026-05-27T14:34:48Z",
   "_monitor_last_run_utc": "2026-12-09T08:31:07Z",
   "_nowcast_cum3_available": true,
-  "_nowcast_last_run_utc": "2026-12-09T08:31:07Z",
+  "_nowcast_last_run_utc": "2026-12-09T08:41:12Z",
   "_nowcast_sri_frames": 6,
   "_nowcast_srt1_available": true,
   "_sri_frames": 2,
@@ -69,22 +69,22 @@
         "10km": {
           "sri_max": 0.02,
           "sri_mean": 0.0,
-          "srt1_max": 0.0,
+          "srt1_max": 0.01,
           "srt1_mean": 0.0
         },
         "5km": {
           "sri_max": 0.02,
           "sri_mean": 0.01,
-          "srt1_max": 0.0,
+          "srt1_max": 0.01,
           "srt1_mean": 0.0
         }
       },
       "motion": {
-        "bearing_deg": 141.9879676409255,
+        "bearing_deg": 149.93212133979807,
         "compass": "SE",
-        "speed_kmh": 24.1
+        "speed_kmh": 16.5
       },
-      "timestamp_utc": "2026-12-09T08:31:07Z",
+      "timestamp_utc": "2026-12-09T08:41:12Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
@@ -152,24 +152,24 @@
     "nowcast": {
       "buffers": {
         "10km": {
-          "sri_max": 0.22,
-          "sri_mean": 0.01,
-          "srt1_max": 0.01,
+          "sri_max": 0.01,
+          "sri_mean": 0.0,
+          "srt1_max": 0.04,
           "srt1_mean": 0.0
         },
         "5km": {
           "sri_max": 0.0,
           "sri_mean": 0.0,
-          "srt1_max": 0.0,
+          "srt1_max": 0.01,
           "srt1_mean": 0.0
         }
       },
       "motion": {
-        "bearing_deg": 192.8585827368897,
-        "compass": "S",
-        "speed_kmh": 32.7
+        "bearing_deg": 309.5204289691478,
+        "compass": "NW",
+        "speed_kmh": 19.4
       },
-      "timestamp_utc": "2026-12-09T08:31:07Z",
+      "timestamp_utc": "2026-12-09T08:41:12Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
@@ -246,7 +246,7 @@
         }
       },
       "motion": null,
-      "timestamp_utc": "2026-12-09T08:31:07Z",
+      "timestamp_utc": "2026-12-09T08:41:12Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
