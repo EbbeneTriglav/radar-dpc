@@ -1,6 +1,6 @@
 {
   "_cum3_available": true,
-  "_forecast24h_last_run_utc": "2026-12-13T18:35:54Z",
+  "_forecast24h_last_run_utc": "2026-12-13T20:35:53Z",
   "_last_run_utc": "2026-05-27T14:34:48Z",
   "_monitor_last_run_utc": "2026-12-13T20:26:02Z",
   "_nowcast_cum3_available": true,
@@ -55,13 +55,13 @@
       "updated_at_utc": "2026-12-13T20:26:01Z"
     },
     "forecast_24h": {
-      "mch_weighted": 1.08,
-      "mean_ensemble": 0.61,
-      "metno_weighted": 0.02,
+      "mch_weighted": 0.17,
+      "mean_ensemble": 0.29,
+      "metno_weighted": 0.12,
       "n_models": 5,
       "n_points": 6,
-      "updated_at_utc": "2026-12-13T18:35:54Z",
-      "worst_case": 1.02
+      "updated_at_utc": "2026-12-13T20:35:53Z",
+      "worst_case": 0.6
     },
     "motion": null,
     "nowcast": {
@@ -141,7 +141,7 @@
       "metno_weighted": 0.0,
       "n_models": 5,
       "n_points": 6,
-      "updated_at_utc": "2026-12-13T18:35:54Z",
+      "updated_at_utc": "2026-12-13T20:35:53Z",
       "worst_case": 0.0
     },
     "motion": {
@@ -222,7 +222,7 @@
       "metno_weighted": 0.0,
       "n_models": 5,
       "n_points": 11,
-      "updated_at_utc": "2026-12-13T18:35:54Z",
+      "updated_at_utc": "2026-12-13T20:35:53Z",
       "worst_case": 0.0
     },
     "motion": null,
