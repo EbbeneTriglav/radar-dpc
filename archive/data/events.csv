@@ -810,3 +810,5 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-17T13:42:08Z,ruspino,forecast24h_warning,30,29.92,43.15,ensemble_24h,,43.15,true,true,mean=29.9 worst=43.1 metno=25.88 mch=30.27 conferma=MeteoSwiss
 2026-12-17T18:36:04Z,scarperia,nowcast_warning,20,2.19,23.23,SRI,2026-12-17T18:25:00Z,,skipped,true,nowcast buffer=5km moto=N/6.7kmh prob=5%
 2026-12-17T18:36:04Z,scarperia,storm_on_area,5.0,1.14,12.19,SRI,2026-12-17T18:25:00Z,,true,true,cella su area dwell~49min
+2026-12-17T18:46:20Z,scarperia,storm_cleared,5.0,0.27,0.81,SRI,2026-12-17T18:35:00Z,,true,true,"cella uscita dopo ~10min, caduti 1.684999942779541mm"
+2026-12-17T18:46:20Z,scarperia,storm_on_area,5.0,1.14,12.19,SRI,2026-12-17T18:25:00Z,,true,true,catch-up: cella rilevata a posteriori +21min
