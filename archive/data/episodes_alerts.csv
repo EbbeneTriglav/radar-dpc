@@ -1,4 +1,11 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+scarperia_20261217T1650,2026-12-17T18:46:20Z,scarperia,storm,storm_on_area,SRI,12.19,catch-up: cella rilevata a posteriori +21min
+scarperia_20261217T1650,2026-12-17T18:36:04Z,scarperia,nowcast,nowcast_warning,SRI,23.23,nowcast buffer=5km moto=N/6.7kmh prob=5%
+scarperia_20261217T1650,2026-12-17T18:36:04Z,scarperia,storm,storm_on_area,SRI,12.19,cella su area dwell~49min
+scarperia_20261217T1650,2026-12-17T13:42:08Z,scarperia,forecast,forecast24h_emergency,ensemble_24h,28.17,mean=20.1 worst=28.2 metno=27.02 mch=15.57 conferma=media ensemble+MET Norway
+ruspino_20261217T1150,2026-12-17T13:42:08Z,ruspino,forecast,forecast24h_warning,ensemble_24h,43.15,mean=29.9 worst=43.1 metno=25.88 mch=30.27 conferma=MeteoSwiss
+scarperia_20261217T1650,2026-12-17T08:30:55Z,scarperia,forecast,forecast24h_alarm,ensemble_24h,19.34,mean=14.9 worst=19.3 metno=16.4 mch=15.57 conferma=MET Norway+MeteoSwiss
+scarperia_20261217T1650,2026-12-17T05:15:59Z,scarperia,forecast,forecast24h_warning,ensemble_24h,14.85,mean=10.7 worst=14.8 metno=9.88 mch=11.22 conferma=media ensemble+MeteoSwiss
 scarperia_20261125T0935,2026-11-26T16:06:04Z,scarperia,storm,storm_on_area,SRI,7.71,cella su area
 scarperia_20261125T0935,2026-11-26T13:21:06Z,scarperia,storm,storm_on_area,SRI,6.30,cella su area
 ruspino_20261126T0140,2026-11-26T08:11:10Z,ruspino,storm,storm_on_area,SRI,8.70,catch-up: cella rilevata a posteriori +21min
