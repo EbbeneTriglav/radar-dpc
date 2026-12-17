@@ -808,3 +808,5 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-17T08:30:55Z,scarperia,forecast24h_alarm,15,14.91,19.34,ensemble_24h,,19.34,true,true,mean=14.9 worst=19.3 metno=16.4 mch=15.57 conferma=MET Norway+MeteoSwiss
 2026-12-17T13:42:08Z,scarperia,forecast24h_emergency,20,20.15,28.17,ensemble_24h,,28.17,true,true,mean=20.1 worst=28.2 metno=27.02 mch=15.57 conferma=media ensemble+MET Norway
 2026-12-17T13:42:08Z,ruspino,forecast24h_warning,30,29.92,43.15,ensemble_24h,,43.15,true,true,mean=29.9 worst=43.1 metno=25.88 mch=30.27 conferma=MeteoSwiss
+2026-12-17T18:36:04Z,scarperia,nowcast_warning,20,2.19,23.23,SRI,2026-12-17T18:25:00Z,,skipped,true,nowcast buffer=5km moto=N/6.7kmh prob=5%
+2026-12-17T18:36:04Z,scarperia,storm_on_area,5.0,1.14,12.19,SRI,2026-12-17T18:25:00Z,,true,true,cella su area dwell~49min
