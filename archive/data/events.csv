@@ -805,3 +805,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-11-26T16:06:04Z,scarperia,storm_on_area,5.0,1.69,7.71,SRI,2026-11-26T15:55:00Z,,true,true,cella su area
 2026-11-26T16:56:14Z,scarperia,storm_cleared,5.0,0.87,2.37,SRI,2026-11-26T16:45:00Z,,true,true,"cella uscita dopo ~50min, caduti 5.349999904632568mm"
 2026-12-17T05:15:59Z,scarperia,forecast24h_warning,10,10.71,14.85,ensemble_24h,,14.85,true,true,mean=10.7 worst=14.8 metno=9.88 mch=11.22 conferma=media ensemble+MeteoSwiss
+2026-12-17T08:30:55Z,scarperia,forecast24h_alarm,15,14.91,19.34,ensemble_24h,,19.34,true,true,mean=14.9 worst=19.3 metno=16.4 mch=15.57 conferma=MET Norway+MeteoSwiss
