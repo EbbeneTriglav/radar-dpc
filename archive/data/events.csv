@@ -816,3 +816,5 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-17T22:41:08Z,ruspino,storm_cleared,7.0,1.26,2.28,SRI,2026-12-17T22:30:00Z,,true,true,"cella uscita dopo ~50min, caduti 5.234999656677246mm"
 2026-12-17T22:41:08Z,scarperia,storm_on_area,5.0,3.05,7.67,SRI,2026-12-17T22:30:00Z,,true,true,cella su area
 2026-12-17T23:01:10Z,scarperia,storm_cleared,5.0,0.51,1.32,SRI,2026-12-17T22:50:00Z,,true,true,"cella uscita dopo ~20min, caduti 2.8450000286102295mm"
+2026-12-18T00:11:10Z,scarperia,forecast_warning,5,,,SRT1,,7.80,true,true,forecast 1h prossime 6h conferma MeteoSwiss (messaggio unico con 2 prodotti)
+2026-12-18T00:11:10Z,scarperia,forecast_warning,10,,,CUM3,,19.32,true,true,forecast 3h prossime 6h conferma MeteoSwiss (messaggio unico con 2 prodotti)
