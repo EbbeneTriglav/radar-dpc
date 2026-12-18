@@ -1,4 +1,17 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+ruspino_20261217T1150,2026-12-18T07:11:12Z,ruspino,storm,storm_on_area,SRI,8.68,cella su area
+ruspino_20261217T1150,2026-12-18T05:51:12Z,ruspino,storm,storm_on_area,SRI,8.99,catch-up: cella rilevata a posteriori +21min
+ruspino_20261217T1150,2026-12-18T05:41:13Z,ruspino,storm,storm_on_area,SRI,8.99,cella su area dwell~144min
+scarperia_20261217T1650,2026-12-18T05:31:13Z,scarperia,storm,storm_on_area,SRI,5.90,cella su area dwell~169min
+scarperia_20261217T1650,2026-12-18T03:31:03Z,scarperia,storm,storm_on_area,SRI,7.20,cella su area dwell~76min
+scarperia_20261217T1650,2026-12-18T03:01:08Z,scarperia,storm,storm_on_area,SRI,5.44,catch-up: cella rilevata a posteriori +21min
+scarperia_20261217T1650,2026-12-18T02:56:09Z,scarperia,monitor,warning,CUM3,11.200,
+scarperia_20261217T1650,2026-12-18T02:41:33Z,scarperia,storm,storm_on_area,SRI,6.55,catch-up: cella rilevata a posteriori +16min
+scarperia_20261217T1650,2026-12-18T01:21:07Z,scarperia,storm,storm_on_area,SRI,5.55,cella su area
+scarperia_20261217T1650,2026-12-18T00:11:10Z,scarperia,forecast,forecast_warning,SRT1,,forecast 1h prossime 6h conferma MeteoSwiss (messaggio unico con 2 prodotti)
+scarperia_20261217T1650,2026-12-18T00:11:10Z,scarperia,forecast,forecast_warning,CUM3,,forecast 3h prossime 6h conferma MeteoSwiss (messaggio unico con 2 prodotti)
+scarperia_20261217T1650,2026-12-17T22:41:08Z,scarperia,storm,storm_on_area,SRI,7.67,cella su area
+ruspino_20261217T1150,2026-12-17T21:51:08Z,ruspino,storm,storm_on_area,SRI,7.27,cella su area
 scarperia_20261217T1650,2026-12-17T18:46:20Z,scarperia,storm,storm_on_area,SRI,12.19,catch-up: cella rilevata a posteriori +21min
 scarperia_20261217T1650,2026-12-17T18:36:04Z,scarperia,nowcast,nowcast_warning,SRI,23.23,nowcast buffer=5km moto=N/6.7kmh prob=5%
 scarperia_20261217T1650,2026-12-17T18:36:04Z,scarperia,storm,storm_on_area,SRI,12.19,cella su area dwell~49min
