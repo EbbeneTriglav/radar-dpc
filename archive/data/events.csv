@@ -841,3 +841,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-18T15:11:33Z,scarperia,storm_cleared,5.0,0.41,1.31,SRI,2026-12-18T15:00:00Z,,true,true,"cella uscita dopo ~100min, caduti 6.684999942779541mm"
 2026-12-18T18:11:08Z,ruspino,nowcast_emergency,25,2.29,27.39,SRI,2026-12-18T18:00:00Z,,skipped,true,nowcast buffer=10km moto=NE/29.2kmh prob=51%
 2026-12-18T18:11:08Z,ruspino,storm_on_area,7.0,4.48,9.18,SRI,2026-12-18T17:55:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
+2026-12-18T18:31:11Z,scarperia,storm_on_area,5.0,2.12,5.05,SRI,2026-12-18T18:15:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
