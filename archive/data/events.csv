@@ -853,3 +853,6 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-19T14:41:02Z,cepina,forecast24h_alarm,50,42.65,59.07,ensemble_24h,,59.07,true,true,mean=42.6 worst=59.1 metno=29.9 mch=50.85 conferma=MeteoSwiss
 2026-12-19T16:26:09Z,ruspino,nowcast_warning,20,1.28,23.16,SRI,2026-12-19T16:10:00Z,,skipped,true,nowcast buffer=10km moto=NE/84.8kmh prob=67%
 2026-12-19T16:26:09Z,ruspino,storm_on_area,7.0,6.52,13.38,SRI,2026-12-19T16:15:00Z,,true,true,cella su area dwell~72min
+2026-12-19T16:36:32Z,ruspino,storm_cleared,7.0,1.16,3.25,SRI,2026-12-19T16:25:00Z,,true,true,"cella uscita dopo ~10min, caduti 1.7450000047683716mm"
+2026-12-19T16:36:32Z,ruspino,storm_on_area,7.0,3.19,9.15,SRI,2026-12-19T16:20:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
+2026-12-19T16:36:32Z,ruspino,storm_on_area,7.0,6.52,13.38,SRI,2026-12-19T16:15:00Z,,true,true,catch-up: cella rilevata a posteriori +21min
