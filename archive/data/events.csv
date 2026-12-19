@@ -862,3 +862,5 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-19T17:46:07Z,ruspino,storm_on_area,7.0,3.71,11.30,SRI,2026-12-19T17:35:00Z,,true,true,cella su area dwell~38min
 2026-12-19T18:16:31Z,ruspino,storm_cleared,7.0,0.39,0.81,SRI,2026-12-19T18:05:00Z,,true,true,"cella uscita dopo ~30min, caduti 4.144999980926514mm"
 2026-12-19T18:26:07Z,ruspino,storm_on_area,7.0,1.78,7.23,SRI,2026-12-19T18:15:00Z,,true,true,cella su area dwell~32min
+2026-12-19T18:46:05Z,ruspino,storm_cleared,7.0,0.65,1.87,SRI,2026-12-19T18:35:00Z,,true,true,"cella uscita dopo ~19min, caduti 4.509999752044678mm"
+2026-12-19T18:46:05Z,cepina,nowcast_warning,10,0.60,13.91,SRI,2026-12-19T18:35:00Z,,skipped,true,nowcast buffer=10km moto=N/90.0kmh prob=37%
