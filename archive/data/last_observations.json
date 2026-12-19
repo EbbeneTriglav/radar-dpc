@@ -4,7 +4,7 @@
   "_last_run_utc": "2026-05-27T14:34:48Z",
   "_monitor_last_run_utc": "2026-12-19T07:56:23Z",
   "_nowcast_cum3_available": true,
-  "_nowcast_last_run_utc": "2026-12-19T07:51:15Z",
+  "_nowcast_last_run_utc": "2026-12-19T08:01:31Z",
   "_nowcast_sri_frames": 6,
   "_nowcast_srt1_available": true,
   "_sri_frames": 2,
@@ -67,7 +67,7 @@
     "nowcast": {
       "buffers": {
         "10km": {
-          "sri_max": 0.13,
+          "sri_max": 0.1,
           "sri_mean": 0.03,
           "srt1_max": 0.11,
           "srt1_mean": 0.02
@@ -80,11 +80,11 @@
         }
       },
       "motion": {
-        "bearing_deg": 207.3181323973854,
-        "compass": "SW",
-        "speed_kmh": 6.7
+        "bearing_deg": 67.50312507957555,
+        "compass": "E",
+        "speed_kmh": 7.8
       },
-      "timestamp_utc": "2026-12-19T07:51:15Z",
+      "timestamp_utc": "2026-12-19T08:01:31Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
@@ -152,24 +152,24 @@
     "nowcast": {
       "buffers": {
         "10km": {
-          "sri_max": 4.87,
-          "sri_mean": 0.23,
-          "srt1_max": 1.58,
-          "srt1_mean": 0.17
+          "sri_max": 1.02,
+          "sri_mean": 0.08,
+          "srt1_max": 1.81,
+          "srt1_mean": 0.19
         },
         "5km": {
-          "sri_max": 3.48,
-          "sri_mean": 0.35,
-          "srt1_max": 1.35,
-          "srt1_mean": 0.25
+          "sri_max": 0.34,
+          "sri_mean": 0.08,
+          "srt1_max": 1.74,
+          "srt1_mean": 0.26
         }
       },
       "motion": {
-        "bearing_deg": 34.01730585395717,
-        "compass": "NE",
-        "speed_kmh": 9.4
+        "bearing_deg": 252.521733437383,
+        "compass": "W",
+        "speed_kmh": 24.8
       },
-      "timestamp_utc": "2026-12-19T07:51:15Z",
+      "timestamp_utc": "2026-12-19T08:01:31Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
@@ -233,24 +233,24 @@
     "nowcast": {
       "buffers": {
         "10km": {
-          "sri_max": 2.17,
-          "sri_mean": 0.12,
-          "srt1_max": 1.71,
-          "srt1_mean": 0.08
+          "sri_max": 2.4,
+          "sri_mean": 0.06,
+          "srt1_max": 1.77,
+          "srt1_mean": 0.1
         },
         "5km": {
-          "sri_max": 2.17,
-          "sri_mean": 0.24,
-          "srt1_max": 0.64,
-          "srt1_mean": 0.09
+          "sri_max": 0.33,
+          "sri_mean": 0.03,
+          "srt1_max": 0.75,
+          "srt1_mean": 0.12
         }
       },
       "motion": {
-        "bearing_deg": 36.19025334713072,
-        "compass": "NE",
-        "speed_kmh": 22.4
+        "bearing_deg": 226.25512057577444,
+        "compass": "SW",
+        "speed_kmh": 75.7
       },
-      "timestamp_utc": "2026-12-19T07:51:15Z",
+      "timestamp_utc": "2026-12-19T08:01:31Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
