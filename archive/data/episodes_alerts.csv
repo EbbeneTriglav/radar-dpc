@@ -1,4 +1,21 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+scarperia_20261219T0720,2026-12-19T20:46:16Z,scarperia,monitor,warning,CUM3,11.000,
+ruspino_20261219T1505,2026-12-19T20:41:26Z,ruspino,storm,storm_on_area,SRI,9.61,catch-up: cella rilevata a posteriori +21min
+ruspino_20261219T1505,2026-12-19T20:26:10Z,ruspino,storm,storm_on_area,SRI,7.76,cella su area dwell~41min
+ruspino_20261219T1505,2026-12-19T19:56:12Z,ruspino,storm,storm_on_area,SRI,7.74,catch-up: cella rilevata a posteriori +16min
+cepina_20261219T1725,2026-12-19T19:56:12Z,cepina,nowcast,nowcast_alarm,SRI,19.81,nowcast buffer=10km moto=NE/92.6kmh prob=1%
+ruspino_20261219T1505,2026-12-19T19:16:14Z,ruspino,storm,storm_on_area,SRI,10.06,catch-up: cella rilevata a posteriori +16min
+cepina_20261219T1725,2026-12-19T18:46:05Z,cepina,nowcast,nowcast_warning,SRI,13.91,nowcast buffer=10km moto=N/90.0kmh prob=37%
+ruspino_20261219T1505,2026-12-19T18:26:07Z,ruspino,storm,storm_on_area,SRI,7.23,cella su area dwell~32min
+ruspino_20261219T1505,2026-12-19T17:46:07Z,ruspino,storm,storm_on_area,SRI,11.30,cella su area dwell~38min
+ruspino_20261219T1505,2026-12-19T16:56:10Z,ruspino,storm,storm_on_area,SRI,7.19,catch-up: cella rilevata a posteriori +21min
+ruspino_20261219T1505,2026-12-19T16:46:23Z,ruspino,storm,storm_on_area,SRI,7.19,cella su area dwell~33min
+ruspino_20261219T1505,2026-12-19T16:36:32Z,ruspino,storm,storm_on_area,SRI,9.15,catch-up: cella rilevata a posteriori +16min
+ruspino_20261219T1505,2026-12-19T16:36:32Z,ruspino,storm,storm_on_area,SRI,13.38,catch-up: cella rilevata a posteriori +21min
+ruspino_20261219T1505,2026-12-19T16:26:09Z,ruspino,nowcast,nowcast_warning,SRI,23.16,nowcast buffer=10km moto=NE/84.8kmh prob=67%
+ruspino_20261219T1505,2026-12-19T16:26:09Z,ruspino,storm,storm_on_area,SRI,13.38,cella su area dwell~72min
+cepina_20261219T1725,2026-12-19T14:41:02Z,cepina,forecast,forecast24h_alarm,ensemble_24h,59.07,mean=42.6 worst=59.1 metno=29.9 mch=50.85 conferma=MeteoSwiss
+cepina_20261219T1725,2026-12-19T07:40:57Z,cepina,forecast,forecast24h_warning,ensemble_24h,39.65,mean=29.3 worst=39.6 metno=29.55 mch=33.58 conferma=MeteoSwiss
 ruspino_20261217T1150,2026-12-19T02:31:35Z,ruspino,storm,storm_on_area,SRI,7.12,catch-up: cella rilevata a posteriori +16min
 scarperia_20261217T1650,2026-12-19T02:21:13Z,scarperia,monitor,warning,CUM3,11.600,
 scarperia_20261217T1650,2026-12-18T23:51:23Z,scarperia,storm,storm_on_area,SRI,5.52,cella su area
