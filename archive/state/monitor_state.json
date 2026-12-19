@@ -25,7 +25,7 @@
     "last_below_utc": null,
     "last_trigger_utc": null
   },
-  "cepina:SRT1:last_eval_ms": 1797716100000,
+  "cepina:SRT1:last_eval_ms": 1797717000000,
   "cepina:SRT1:warning": {
     "active": false,
     "last_below_utc": null,
@@ -87,7 +87,7 @@
     "last_below_utc": null,
     "last_trigger_utc": null
   },
-  "ruspino:SRT1:last_eval_ms": 1797716100000,
+  "ruspino:SRT1:last_eval_ms": 1797717000000,
   "ruspino:SRT1:warning": {
     "active": false,
     "last_below_utc": null,
@@ -149,7 +149,7 @@
     "last_below_utc": null,
     "last_trigger_utc": null
   },
-  "scarperia:SRT1:last_eval_ms": 1797716100000,
+  "scarperia:SRT1:last_eval_ms": 1797717000000,
   "scarperia:SRT1:warning": {
     "active": false,
     "last_below_utc": null,
@@ -166,9 +166,9 @@
     "last_trigger_utc": null
   },
   "scarperia:forecast:CUM3:alarm": {
-    "active": false,
+    "active": true,
     "last_below_utc": null,
-    "last_trigger_utc": "2026-12-18T10:01:18Z"
+    "last_trigger_utc": "2026-12-19T22:01:07Z"
   },
   "scarperia:forecast:CUM3:emergency": {
     "active": false,
