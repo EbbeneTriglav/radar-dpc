@@ -2,7 +2,7 @@
   "_cum3_available": true,
   "_forecast24h_last_run_utc": "2026-12-19T20:46:00Z",
   "_last_run_utc": "2026-05-27T14:34:48Z",
-  "_monitor_last_run_utc": "2026-12-19T21:16:14Z",
+  "_monitor_last_run_utc": "2026-12-19T21:31:17Z",
   "_nowcast_cum3_available": true,
   "_nowcast_last_run_utc": "2026-12-19T21:21:09Z",
   "_nowcast_sri_frames": 6,
@@ -12,17 +12,17 @@
   "cepina": {
     "CUM3": {
       "count": 11,
-      "max": 1.469,
-      "mean": 0.784,
-      "timestamp_utc": "2026-12-19T20:30:00Z",
-      "updated_at_utc": "2026-12-19T21:16:08Z"
+      "max": 1.798,
+      "mean": 1.047,
+      "timestamp_utc": "2026-12-19T21:00:00Z",
+      "updated_at_utc": "2026-12-19T21:31:16Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2026-12-19T21:05:00Z",
-      "updated_at_utc": "2026-12-19T21:16:07Z"
+      "timestamp_utc": "2026-12-19T21:20:00Z",
+      "updated_at_utc": "2026-12-19T21:31:16Z"
     },
     "buffers": {
       "10km": {
@@ -46,13 +46,13 @@
       },
       "metno": {
         "max_1h": 4.2,
-        "max_3h": 9.6
+        "max_3h": 10.3
       },
       "openmeteo": {
         "max_1h": 6.9,
         "max_3h": 15.3
       },
-      "updated_at_utc": "2026-12-19T21:16:07Z"
+      "updated_at_utc": "2026-12-19T21:31:15Z"
     },
     "forecast_24h": {
       "mch_weighted": 40.8,
@@ -93,17 +93,17 @@
   "ruspino": {
     "CUM3": {
       "count": 16,
-      "max": 7.88,
-      "mean": 5.754,
-      "timestamp_utc": "2026-12-19T20:30:00Z",
-      "updated_at_utc": "2026-12-19T21:16:04Z"
+      "max": 8.071,
+      "mean": 5.973,
+      "timestamp_utc": "2026-12-19T21:00:00Z",
+      "updated_at_utc": "2026-12-19T21:31:13Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2026-12-19T21:05:00Z",
-      "updated_at_utc": "2026-12-19T21:16:04Z"
+      "timestamp_utc": "2026-12-19T21:20:00Z",
+      "updated_at_utc": "2026-12-19T21:31:13Z"
     },
     "buffers": {
       "10km": {
@@ -127,13 +127,13 @@
       },
       "metno": {
         "max_1h": 1.9,
-        "max_3h": 3.3
+        "max_3h": 3.5
       },
       "openmeteo": {
         "max_1h": 5.7,
         "max_3h": 9.9
       },
-      "updated_at_utc": "2026-12-19T21:16:01Z"
+      "updated_at_utc": "2026-12-19T21:31:10Z"
     },
     "forecast_24h": {
       "mch_weighted": 22.88,
@@ -178,17 +178,17 @@
   "scarperia": {
     "CUM3": {
       "count": 13,
-      "max": 11.0,
-      "mean": 10.255,
-      "timestamp_utc": "2026-12-19T20:30:00Z",
-      "updated_at_utc": "2026-12-19T21:16:06Z"
+      "max": 10.4,
+      "mean": 9.557,
+      "timestamp_utc": "2026-12-19T21:00:00Z",
+      "updated_at_utc": "2026-12-19T21:31:15Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2026-12-19T21:05:00Z",
-      "updated_at_utc": "2026-12-19T21:16:06Z"
+      "timestamp_utc": "2026-12-19T21:20:00Z",
+      "updated_at_utc": "2026-12-19T21:31:14Z"
     },
     "buffers": {
       "10km": {
@@ -218,7 +218,7 @@
         "max_1h": 4.4,
         "max_3h": 10.0
       },
-      "updated_at_utc": "2026-12-19T21:16:05Z"
+      "updated_at_utc": "2026-12-19T21:31:14Z"
     },
     "forecast_24h": {
       "mch_weighted": 51.29,
