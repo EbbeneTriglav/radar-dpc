@@ -4,7 +4,7 @@
   "_last_run_utc": "2026-05-27T14:34:48Z",
   "_monitor_last_run_utc": "2026-12-20T18:36:07Z",
   "_nowcast_cum3_available": true,
-  "_nowcast_last_run_utc": "2026-12-20T18:26:29Z",
+  "_nowcast_last_run_utc": "2026-12-20T18:36:13Z",
   "_nowcast_sri_frames": 6,
   "_nowcast_srt1_available": true,
   "_sri_frames": 2,
@@ -67,24 +67,24 @@
     "nowcast": {
       "buffers": {
         "10km": {
-          "sri_max": 0.07,
+          "sri_max": 0.04,
           "sri_mean": 0.0,
-          "srt1_max": 0.13,
+          "srt1_max": 0.12,
           "srt1_mean": 0.02
         },
         "5km": {
-          "sri_max": 0.03,
+          "sri_max": 0.0,
           "sri_mean": 0.0,
-          "srt1_max": 0.11,
-          "srt1_mean": 0.04
+          "srt1_max": 0.07,
+          "srt1_mean": 0.03
         }
       },
       "motion": {
-        "bearing_deg": 46.25837763538857,
-        "compass": "NE",
-        "speed_kmh": 8.6
+        "bearing_deg": 238.75926926041484,
+        "compass": "SW",
+        "speed_kmh": 226.6
       },
-      "timestamp_utc": "2026-12-20T18:26:29Z",
+      "timestamp_utc": "2026-12-20T18:36:13Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
@@ -152,24 +152,24 @@
     "nowcast": {
       "buffers": {
         "10km": {
-          "sri_max": 1.63,
-          "sri_mean": 0.18,
-          "srt1_max": 1.03,
-          "srt1_mean": 0.16
+          "sri_max": 1.57,
+          "sri_mean": 0.16,
+          "srt1_max": 1.11,
+          "srt1_mean": 0.17
         },
         "5km": {
-          "sri_max": 1.69,
-          "sri_mean": 0.45,
-          "srt1_max": 0.82,
-          "srt1_mean": 0.29
+          "sri_max": 1.57,
+          "sri_mean": 0.42,
+          "srt1_max": 0.98,
+          "srt1_mean": 0.33
         }
       },
       "motion": {
-        "bearing_deg": 160.917054263412,
-        "compass": "S",
-        "speed_kmh": 10.6
+        "bearing_deg": 322.32617591656145,
+        "compass": "NW",
+        "speed_kmh": 3.1
       },
-      "timestamp_utc": "2026-12-20T18:26:29Z",
+      "timestamp_utc": "2026-12-20T18:36:13Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
@@ -246,7 +246,7 @@
         }
       },
       "motion": null,
-      "timestamp_utc": "2026-12-20T18:26:29Z",
+      "timestamp_utc": "2026-12-20T18:36:13Z",
       "triggered": false
     },
     "timestamp_utc": "2026-05-27T14:34:48Z",
