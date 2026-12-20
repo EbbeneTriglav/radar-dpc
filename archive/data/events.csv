@@ -914,3 +914,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-20T07:11:18Z,ruspino,storm_cleared,7.0,0.52,2.59,SRI,2026-12-20T07:00:00Z,,true,true,"cella uscita dopo ~20min, caduti 2.575000047683716mm"
 2026-12-20T08:46:13Z,scarperia,warning,10,11.521,14.978,CUM3,2026-12-20T08:30:00Z,7.60,true,true,
 2026-12-20T09:36:24Z,ruspino,storm_on_area,7.0,6.00,12.55,SRI,2026-12-20T09:25:00Z,,true,true,cella su area
+2026-12-20T09:46:26Z,scarperia,alarm,15,16.071,18.876,CUM3,2026-12-20T09:30:00Z,7.30,true,true,
