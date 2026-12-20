@@ -1,4 +1,11 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+ruspino_20261219T1505,2026-12-20T15:51:07Z,ruspino,storm,storm_on_area,SRI,11.04,cella su area
+scarperia_20261219T0720,2026-12-20T14:12:04Z,scarperia,storm,storm_on_area,SRI,5.04,cella su area
+ruspino_20261219T1505,2026-12-20T14:12:04Z,ruspino,storm,storm_on_area,SRI,9.09,catch-up: cella rilevata a posteriori +27min
+ruspino_20261219T1505,2026-12-20T13:56:13Z,ruspino,storm,storm_on_area,SRI,9.09,cella su area
+scarperia_20261219T0720,2026-12-20T12:36:10Z,scarperia,storm,storm_on_area,SRI,10.59,cella su area dwell~79min
+ruspino_20261219T1505,2026-12-20T12:16:09Z,ruspino,storm,storm_on_area,SRI,8.12,cella su area
+ruspino_20261219T1505,2026-12-20T11:46:26Z,ruspino,storm,storm_on_area,SRI,7.29,catch-up: cella rilevata a posteriori +16min
 scarperia_20261219T0720,2026-12-20T11:16:11Z,scarperia,storm,storm_on_area,SRI,5.88,cella su area
 scarperia_20261219T0720,2026-12-20T10:56:16Z,scarperia,storm,storm_on_area,SRI,5.14,catch-up: cella rilevata a posteriori +16min
 scarperia_20261219T0720,2026-12-20T09:46:26Z,scarperia,monitor,alarm,CUM3,18.876,
@@ -51,6 +58,7 @@ ruspino_20261219T1505,2026-12-19T16:26:09Z,ruspino,nowcast,nowcast_warning,SRI,2
 ruspino_20261219T1505,2026-12-19T16:26:09Z,ruspino,storm,storm_on_area,SRI,13.38,cella su area dwell~72min
 cepina_20261219T1725,2026-12-19T14:41:02Z,cepina,forecast,forecast24h_alarm,ensemble_24h,59.07,mean=42.6 worst=59.1 metno=29.9 mch=50.85 conferma=MeteoSwiss
 cepina_20261219T1725,2026-12-19T07:40:57Z,cepina,forecast,forecast24h_warning,ensemble_24h,39.65,mean=29.3 worst=39.6 metno=29.55 mch=33.58 conferma=MeteoSwiss
+scarperia_20261217T1650,2026-12-19T03:00:00Z,scarperia,storm,storm_on_area,CUM3,10.60,ricostruito (evento non registrato dal nowcast)
 ruspino_20261217T1150,2026-12-19T02:31:35Z,ruspino,storm,storm_on_area,SRI,7.12,catch-up: cella rilevata a posteriori +16min
 scarperia_20261217T1650,2026-12-19T02:21:13Z,scarperia,monitor,warning,CUM3,11.600,
 scarperia_20261217T1650,2026-12-18T23:51:23Z,scarperia,storm,storm_on_area,SRI,5.52,cella su area
