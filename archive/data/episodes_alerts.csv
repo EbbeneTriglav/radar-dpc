@@ -1,4 +1,8 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+scarperia_20261219T0720,2026-12-20T11:16:11Z,scarperia,storm,storm_on_area,SRI,5.88,cella su area
+scarperia_20261219T0720,2026-12-20T10:56:16Z,scarperia,storm,storm_on_area,SRI,5.14,catch-up: cella rilevata a posteriori +16min
+scarperia_20261219T0720,2026-12-20T09:46:26Z,scarperia,monitor,alarm,CUM3,18.876,
+ruspino_20261219T1505,2026-12-20T09:36:24Z,ruspino,storm,storm_on_area,SRI,12.55,cella su area
 scarperia_20261219T0720,2026-12-20T08:46:13Z,scarperia,monitor,warning,CUM3,14.978,
 ruspino_20261219T1505,2026-12-20T06:51:10Z,ruspino,storm,storm_on_area,SRI,11.13,cella su area dwell~90min
 scarperia_20261219T0720,2026-12-20T05:51:06Z,scarperia,storm,storm_on_area,SRI,13.17,cella su area
