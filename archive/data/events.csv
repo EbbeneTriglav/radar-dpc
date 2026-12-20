@@ -893,3 +893,5 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-20T01:01:10Z,ruspino,storm_on_area,7.0,2.31,11.82,SRI,2026-12-20T00:45:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
 2026-12-20T01:01:10Z,ruspino,storm_on_area,7.0,6.69,13.01,SRI,2026-12-20T00:40:00Z,,true,true,catch-up: cella rilevata a posteriori +21min
 2026-12-20T01:21:31Z,scarperia,alarm,15,17.734,19.186,CUM3,2026-12-20T00:30:00Z,16.50,true,true,rilevamento tardivo catch-up +51min
+2026-12-20T01:51:21Z,scarperia,storm_cleared,5.0,0.87,2.43,SRI,2026-12-20T01:40:00Z,,true,true,"cella uscita dopo ~130min, caduti 5.984999656677246mm"
+2026-12-20T01:51:21Z,ruspino,storm_on_area,7.0,3.24,7.93,SRI,2026-12-20T01:35:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
