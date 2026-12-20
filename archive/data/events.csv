@@ -938,3 +938,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-20T21:36:11Z,scarperia,storm_cleared,5.0,0.15,1.13,SRI,2026-12-20T21:25:00Z,,true,true,"cella uscita dopo ~30min, caduti 4.824999809265137mm"
 2026-12-20T21:39:56Z,ruspino,nowcast_emergency,25,2.14,44.69,SRI,2026-12-20T21:30:00Z,,skipped,true,nowcast buffer=10km moto=N/23.8kmh prob=8%
 2026-12-20T22:01:10Z,ruspino,storm_on_area,7.0,4.22,8.53,SRI,2026-12-20T21:50:00Z,,true,true,cella su area
+2026-12-20T23:01:09Z,ruspino,persistent_warning,15,15.21,,SRI_3h,2026-12-20T22:50:00Z,,true,true,"pioggia persistente: cumulata mobile SRI media area 3h, copertura 100%"
