@@ -1,4 +1,35 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+scarperia_20261219T0720,2026-12-20T08:46:13Z,scarperia,monitor,warning,CUM3,14.978,
+ruspino_20261219T1505,2026-12-20T06:51:10Z,ruspino,storm,storm_on_area,SRI,11.13,cella su area dwell~90min
+scarperia_20261219T0720,2026-12-20T05:51:06Z,scarperia,storm,storm_on_area,SRI,13.17,cella su area
+scarperia_20261219T0720,2026-12-20T05:31:16Z,scarperia,nowcast,nowcast_emergency,SRI,35.12,nowcast buffer=10km moto=SE/34.3kmh prob=38%
+cepina_20261219T1725,2026-12-20T05:31:16Z,cepina,storm,storm_on_area,SRI,7.03,catch-up: cella rilevata a posteriori +16min
+ruspino_20261219T1505,2026-12-20T04:01:30Z,ruspino,storm,storm_on_area,SRI,10.31,catch-up: cella rilevata a posteriori +21min
+ruspino_20261219T1505,2026-12-20T03:51:11Z,ruspino,storm,storm_on_area,SRI,10.31,cella su area dwell~64min
+cepina_20261219T1725,2026-12-20T03:21:13Z,cepina,nowcast,nowcast_emergency,SRI,28.60,nowcast buffer=5km
+cepina_20261219T1725,2026-12-20T03:21:13Z,cepina,storm,storm_on_area,SRI,12.13,cella su area dwell~106min
+ruspino_20261219T1505,2026-12-20T02:51:10Z,ruspino,storm,storm_on_area,SRI,12.85,cella su area
+ruspino_20261219T1505,2026-12-20T02:41:06Z,ruspino,nowcast,nowcast_emergency,SRI,30.90,nowcast buffer=10km moto=NE/77.5kmh prob=48%
+scarperia_20261219T0720,2026-12-20T02:16:25Z,scarperia,monitor,emergency,CUM3,23.872,rilevamento tardivo catch-up +46min
+scarperia_20261219T0720,2026-12-20T02:00:04Z,scarperia,storm,storm_on_area,SRI,6.90,cella su area
+ruspino_20261219T1505,2026-12-20T01:51:21Z,ruspino,storm,storm_on_area,SRI,7.93,catch-up: cella rilevata a posteriori +16min
+scarperia_20261219T0720,2026-12-20T01:21:31Z,scarperia,monitor,alarm,CUM3,19.186,rilevamento tardivo catch-up +51min
+ruspino_20261219T1505,2026-12-20T01:01:10Z,ruspino,storm,storm_on_area,SRI,11.82,catch-up: cella rilevata a posteriori +16min
+ruspino_20261219T1505,2026-12-20T01:01:10Z,ruspino,storm,storm_on_area,SRI,13.01,catch-up: cella rilevata a posteriori +21min
+ruspino_20261219T1505,2026-12-20T00:51:24Z,ruspino,storm,storm_on_area,SRI,13.01,cella su area
+ruspino_20261219T1505,2026-12-20T00:11:05Z,ruspino,storm,storm_on_area,SRI,7.31,catch-up: cella rilevata a posteriori +21min
+cepina_20261219T1725,2026-12-20T00:11:05Z,cepina,nowcast,nowcast_warning,SRI,10.09,nowcast buffer=10km moto=NE/85.8kmh prob=61%
+ruspino_20261219T1505,2026-12-20T00:01:09Z,ruspino,storm,storm_on_area,SRI,7.31,cella su area
+scarperia_20261219T0720,2026-12-19T23:41:08Z,scarperia,nowcast,nowcast_emergency,SRI,28.10,nowcast buffer=10km moto=NE/68.4kmh prob=57%
+scarperia_20261219T0720,2026-12-19T23:41:08Z,scarperia,storm,storm_on_area,SRI,5.51,cella su area
+ruspino_20261219T1505,2026-12-19T23:11:12Z,ruspino,nowcast,nowcast_warning,SRI,21.98,nowcast buffer=10km moto=NE/95.4kmh prob=67%
+ruspino_20261219T1505,2026-12-19T23:11:12Z,ruspino,storm,storm_on_area,SRI,14.75,cella su area
+scarperia_20261219T0720,2026-12-19T22:01:07Z,scarperia,forecast,forecast_alarm,CUM3,,forecast 3h prossime 6h conferma MeteoSwiss
+scarperia_20261219T0720,2026-12-19T21:51:27Z,scarperia,storm,storm_on_area,SRI,5.45,catch-up: cella rilevata a posteriori +21min
+scarperia_20261219T0720,2026-12-19T21:41:08Z,scarperia,storm,storm_on_area,SRI,5.45,cella su area
+cepina_20261219T1725,2026-12-19T21:16:07Z,cepina,forecast,forecast_warning,CUM3,,forecast 3h prossime 6h conferma MeteoSwiss
+ruspino_20261219T1505,2026-12-19T21:11:04Z,ruspino,storm,storm_on_area,SRI,8.66,catch-up: cella rilevata a posteriori +21min
+ruspino_20261219T1505,2026-12-19T21:01:10Z,ruspino,storm,storm_on_area,SRI,8.66,cella su area dwell~46min
 scarperia_20261219T0720,2026-12-19T20:46:16Z,scarperia,monitor,warning,CUM3,11.000,
 ruspino_20261219T1505,2026-12-19T20:41:26Z,ruspino,storm,storm_on_area,SRI,9.61,catch-up: cella rilevata a posteriori +21min
 ruspino_20261219T1505,2026-12-19T20:26:10Z,ruspino,storm,storm_on_area,SRI,7.76,cella su area dwell~41min
