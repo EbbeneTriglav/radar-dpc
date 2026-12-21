@@ -947,3 +947,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-21T06:46:06Z,scarperia,storm_cleared,5.0,0.18,1.29,SRI,2026-12-21T06:35:00Z,,true,true,"cella uscita dopo ~49min, caduti 5.339999675750732mm"
 2026-12-21T07:06:08Z,scarperia,storm_on_area,5.0,3.17,7.78,SRI,2026-12-21T06:55:00Z,,true,true,cella su area
 2026-12-21T08:16:12Z,scarperia,storm_cleared,5.0,1.03,2.48,SRI,2026-12-21T08:05:00Z,,true,true,"cella uscita dopo ~70min, caduti 6.37999963760376mm"
+2026-12-21T09:16:10Z,scarperia,storm_on_area,5.0,1.85,5.03,SRI,2026-12-21T09:00:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
