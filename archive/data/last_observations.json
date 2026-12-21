@@ -2,7 +2,7 @@
   "_cum3_available": true,
   "_forecast24h_last_run_utc": "2026-12-21T01:51:00Z",
   "_last_run_utc": "2026-05-27T14:34:48Z",
-  "_monitor_last_run_utc": "2026-12-21T02:41:07Z",
+  "_monitor_last_run_utc": "2026-12-21T02:56:07Z",
   "_nowcast_cum3_available": true,
   "_nowcast_last_run_utc": "2026-12-21T02:46:24Z",
   "_nowcast_sri_frames": 6,
@@ -12,17 +12,17 @@
   "cepina": {
     "CUM3": {
       "count": 11,
-      "max": 0.705,
-      "mean": 0.48,
-      "timestamp_utc": "2026-12-21T02:00:00Z",
-      "updated_at_utc": "2026-12-21T02:41:07Z"
+      "max": 1.339,
+      "mean": 0.88,
+      "timestamp_utc": "2026-12-21T02:30:00Z",
+      "updated_at_utc": "2026-12-21T02:56:07Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2026-12-21T02:30:00Z",
-      "updated_at_utc": "2026-12-21T02:41:06Z"
+      "timestamp_utc": "2026-12-21T02:45:00Z",
+      "updated_at_utc": "2026-12-21T02:56:07Z"
     },
     "buffers": {
       "10km": {
@@ -52,7 +52,7 @@
         "max_1h": 3.0,
         "max_3h": 5.4
       },
-      "updated_at_utc": "2026-12-21T02:41:06Z"
+      "updated_at_utc": "2026-12-21T02:56:06Z"
     },
     "forecast_24h": {
       "mch_weighted": 15.08,
@@ -93,17 +93,17 @@
   "ruspino": {
     "CUM3": {
       "count": 16,
-      "max": 9.221,
-      "mean": 8.691,
-      "timestamp_utc": "2026-12-21T02:00:00Z",
-      "updated_at_utc": "2026-12-21T02:41:04Z"
+      "max": 6.934,
+      "mean": 6.556,
+      "timestamp_utc": "2026-12-21T02:30:00Z",
+      "updated_at_utc": "2026-12-21T02:56:04Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2026-12-21T02:30:00Z",
-      "updated_at_utc": "2026-12-21T02:41:03Z"
+      "timestamp_utc": "2026-12-21T02:45:00Z",
+      "updated_at_utc": "2026-12-21T02:56:03Z"
     },
     "buffers": {
       "10km": {
@@ -133,7 +133,7 @@
         "max_1h": 3.3,
         "max_3h": 6.5
       },
-      "updated_at_utc": "2026-12-21T02:41:01Z"
+      "updated_at_utc": "2026-12-21T02:56:01Z"
     },
     "forecast_24h": {
       "mch_weighted": 10.77,
@@ -178,17 +178,17 @@
   "scarperia": {
     "CUM3": {
       "count": 13,
-      "max": 1.0,
-      "mean": 0.683,
-      "timestamp_utc": "2026-12-21T02:00:00Z",
-      "updated_at_utc": "2026-12-21T02:41:06Z"
+      "max": 0.572,
+      "mean": 0.417,
+      "timestamp_utc": "2026-12-21T02:30:00Z",
+      "updated_at_utc": "2026-12-21T02:56:06Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2026-12-21T02:30:00Z",
-      "updated_at_utc": "2026-12-21T02:41:05Z"
+      "timestamp_utc": "2026-12-21T02:45:00Z",
+      "updated_at_utc": "2026-12-21T02:56:05Z"
     },
     "buffers": {
       "10km": {
@@ -218,7 +218,7 @@
         "max_1h": 0.1,
         "max_3h": 0.1
       },
-      "updated_at_utc": "2026-12-21T02:41:05Z"
+      "updated_at_utc": "2026-12-21T02:56:05Z"
     },
     "forecast_24h": {
       "mch_weighted": 15.5,
