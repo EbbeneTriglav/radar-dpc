@@ -1,4 +1,12 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+scarperia_20261220T2045,2026-12-21T07:06:08Z,scarperia,storm,storm_on_area,SRI,7.78,cella su area
+scarperia_20261220T2045,2026-12-21T05:56:10Z,scarperia,storm,storm_on_area,SRI,6.22,cella su area
+scarperia_20261220T2045,2026-12-21T00:45:12Z,scarperia,storm,storm_on_area,SRI,5.75,cella su area
+ruspino_20261219T1505,2026-12-20T23:26:02Z,ruspino,forecast,forecast_warning,CUM3,,forecast 3h prossime 6h conferma MeteoSwiss
+ruspino_20261219T1505,2026-12-20T23:01:09Z,ruspino,monitor,persistent_warning,SRI_3h,,"pioggia persistente: cumulata mobile SRI media area 3h, copertura 100%"
+ruspino_20261219T1505,2026-12-20T22:01:10Z,ruspino,storm,storm_on_area,SRI,8.53,cella su area
+ruspino_20261219T1505,2026-12-20T21:39:56Z,ruspino,nowcast,nowcast_emergency,SRI,44.69,nowcast buffer=10km moto=N/23.8kmh prob=8%
+scarperia_20261220T2045,2026-12-20T21:06:06Z,scarperia,storm,storm_on_area,SRI,13.05,cella su area dwell~180min
 ruspino_20261219T1505,2026-12-20T15:51:07Z,ruspino,storm,storm_on_area,SRI,11.04,cella su area
 scarperia_20261219T0720,2026-12-20T14:12:04Z,scarperia,storm,storm_on_area,SRI,5.04,cella su area
 ruspino_20261219T1505,2026-12-20T14:12:04Z,ruspino,storm,storm_on_area,SRI,9.09,catch-up: cella rilevata a posteriori +27min
