@@ -1,5 +1,5 @@
 {
-  "_last_run_utc": "2026-12-25T14:26:38Z",
+  "_last_run_utc": "2026-12-25T14:36:08Z",
   "cepina:nowcast:SRI:10:alarm": {
     "active": false,
     "last_trigger_utc": "2026-12-19T19:56:12Z",
@@ -59,21 +59,6 @@
     "active": false,
     "last_trigger_utc": "2026-10-21T18:36:15Z",
     "rearmed_utc": "2026-10-21T21:41:04Z"
-  },
-  "cepina:nowcast:catchup:1798186200000": {
-    "done": true
-  },
-  "cepina:nowcast:catchup:1798186500000": {
-    "done": true
-  },
-  "cepina:nowcast:catchup:1798186800000": {
-    "done": true
-  },
-  "cepina:nowcast:catchup:1798187100000": {
-    "done": true
-  },
-  "cepina:nowcast:catchup:1798187400000": {
-    "done": true
   },
   "cepina:nowcast:catchup:1798188000000": {
     "done": true
@@ -231,6 +216,21 @@
   "cepina:nowcast:catchup:1798206600000": {
     "done": true
   },
+  "cepina:nowcast:catchup:1798207200000": {
+    "done": true
+  },
+  "cepina:nowcast:catchup:1798207500000": {
+    "done": true
+  },
+  "cepina:nowcast:catchup:1798207800000": {
+    "done": true
+  },
+  "cepina:nowcast:catchup:1798208100000": {
+    "done": true
+  },
+  "cepina:nowcast:catchup:1798208400000": {
+    "done": true
+  },
   "cepina:nowcast:cell_on_area": {
     "active": false,
     "cleared_utc": "2026-12-20T03:41:14Z",
@@ -241,10 +241,10 @@
     "rank": 3
   },
   "cepina:nowcast:ring_last_ms:10": {
-    "ms": 1798206900000
+    "ms": 1798208700000
   },
   "cepina:nowcast:ring_last_ms:5": {
-    "ms": 1798206900000
+    "ms": 1798208700000
   },
   "ruspino:nowcast:SRI:10:alarm": {
     "active": false,
@@ -305,21 +305,6 @@
     "active": false,
     "last_trigger_utc": "2026-11-19T04:46:03Z",
     "rearmed_utc": "2026-11-19T08:26:06Z"
-  },
-  "ruspino:nowcast:catchup:1798186200000": {
-    "done": true
-  },
-  "ruspino:nowcast:catchup:1798186500000": {
-    "done": true
-  },
-  "ruspino:nowcast:catchup:1798186800000": {
-    "done": true
-  },
-  "ruspino:nowcast:catchup:1798187100000": {
-    "done": true
-  },
-  "ruspino:nowcast:catchup:1798187400000": {
-    "done": true
   },
   "ruspino:nowcast:catchup:1798188000000": {
     "done": true
@@ -477,6 +462,21 @@
   "ruspino:nowcast:catchup:1798206600000": {
     "done": true
   },
+  "ruspino:nowcast:catchup:1798207200000": {
+    "done": true
+  },
+  "ruspino:nowcast:catchup:1798207500000": {
+    "done": true
+  },
+  "ruspino:nowcast:catchup:1798207800000": {
+    "done": true
+  },
+  "ruspino:nowcast:catchup:1798208100000": {
+    "done": true
+  },
+  "ruspino:nowcast:catchup:1798208400000": {
+    "done": true
+  },
   "ruspino:nowcast:cell_on_area": {
     "active": false,
     "cleared_utc": "2026-12-20T23:41:29Z",
@@ -487,10 +487,10 @@
     "rank": 3
   },
   "ruspino:nowcast:ring_last_ms:10": {
-    "ms": 1798206900000
+    "ms": 1798208700000
   },
   "ruspino:nowcast:ring_last_ms:5": {
-    "ms": 1798206900000
+    "ms": 1798208700000
   },
   "ruspino:persistent:alarm": {
     "active": false,
@@ -563,21 +563,6 @@
     "active": false,
     "last_trigger_utc": "2026-11-22T18:16:03Z",
     "rearmed_utc": "2026-11-22T21:21:06Z"
-  },
-  "scarperia:nowcast:catchup:1798186200000": {
-    "done": true
-  },
-  "scarperia:nowcast:catchup:1798186500000": {
-    "done": true
-  },
-  "scarperia:nowcast:catchup:1798186800000": {
-    "done": true
-  },
-  "scarperia:nowcast:catchup:1798187100000": {
-    "done": true
-  },
-  "scarperia:nowcast:catchup:1798187400000": {
-    "done": true
   },
   "scarperia:nowcast:catchup:1798188000000": {
     "done": true
@@ -735,6 +720,21 @@
   "scarperia:nowcast:catchup:1798206600000": {
     "done": true
   },
+  "scarperia:nowcast:catchup:1798207200000": {
+    "done": true
+  },
+  "scarperia:nowcast:catchup:1798207500000": {
+    "done": true
+  },
+  "scarperia:nowcast:catchup:1798207800000": {
+    "done": true
+  },
+  "scarperia:nowcast:catchup:1798208100000": {
+    "done": true
+  },
+  "scarperia:nowcast:catchup:1798208400000": {
+    "done": true
+  },
   "scarperia:nowcast:cell_on_area": {
     "active": false,
     "cleared_utc": "2026-12-21T11:26:11Z",
@@ -745,9 +745,9 @@
     "rank": 3
   },
   "scarperia:nowcast:ring_last_ms:10": {
-    "ms": 1798206900000
+    "ms": 1798208700000
   },
   "scarperia:nowcast:ring_last_ms:5": {
-    "ms": 1798206900000
+    "ms": 1798208700000
   }
 }
