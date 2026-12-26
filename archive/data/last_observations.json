@@ -2,7 +2,7 @@
   "_cum3_available": true,
   "_forecast24h_last_run_utc": "2026-12-26T11:01:17Z",
   "_last_run_utc": "2026-05-27T14:34:48Z",
-  "_monitor_last_run_utc": "2026-12-26T11:51:40Z",
+  "_monitor_last_run_utc": "2026-12-26T12:21:32Z",
   "_nowcast_cum3_available": true,
   "_nowcast_last_run_utc": "2026-12-26T12:16:04Z",
   "_nowcast_sri_frames": 6,
@@ -49,10 +49,10 @@
         "max_3h": 0.0
       },
       "openmeteo": {
-        "max_1h": 0.73,
-        "max_3h": 0.98
+        "max_1h": 0.8,
+        "max_3h": 1.53
       },
-      "updated_at_utc": "2026-12-26T11:51:39Z"
+      "updated_at_utc": "2026-12-26T12:21:26Z"
     },
     "forecast_24h": {
       "mch_weighted": 0.0,
@@ -129,7 +129,7 @@
         "max_1h": 0.0,
         "max_3h": 0.0
       },
-      "updated_at_utc": "2026-12-26T11:51:35Z"
+      "updated_at_utc": "2026-12-26T12:21:14Z"
     },
     "forecast_24h": {
       "mch_weighted": 0.0,
@@ -210,7 +210,7 @@
         "max_1h": 0.0,
         "max_3h": 0.0
       },
-      "updated_at_utc": "2026-12-26T11:51:38Z"
+      "updated_at_utc": "2026-12-26T12:21:21Z"
     },
     "forecast_24h": {
       "mch_weighted": 0.0,
