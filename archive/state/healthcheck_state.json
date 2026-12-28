@@ -1,7 +1,7 @@
 {
   "archive": {
     "down": false,
-    "fail_count": 0
+    "fail_count": 1
   },
   "arpa": {
     "down": false,
@@ -13,7 +13,7 @@
   },
   "monitor": {
     "down": false,
-    "fail_count": 0
+    "fail_count": 1
   },
   "monitor_run": {
     "down": false,
@@ -21,6 +21,6 @@
   },
   "nowcast": {
     "down": false,
-    "fail_count": 0
+    "fail_count": 1
   }
 }
