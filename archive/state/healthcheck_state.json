@@ -1,8 +1,7 @@
 {
   "archive": {
     "down": true,
-    "fail_count": 2,
-    "since": "2026-12-29T03:11:38.460618Z"
+    "fail_count": 3
   },
   "arpa": {
     "down": false,
@@ -10,12 +9,11 @@
   },
   "forecast": {
     "down": false,
-    "fail_count": 0
+    "fail_count": 1
   },
   "monitor": {
     "down": true,
-    "fail_count": 2,
-    "since": "2026-12-29T03:11:37.418006Z"
+    "fail_count": 3
   },
   "monitor_run": {
     "down": false,
@@ -23,7 +21,6 @@
   },
   "nowcast": {
     "down": true,
-    "fail_count": 2,
-    "since": "2026-12-29T03:11:37.418095Z"
+    "fail_count": 3
   }
 }
