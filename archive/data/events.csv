@@ -954,3 +954,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-30T10:56:07Z,scarperia,forecast24h_alarm,15,11.59,17.64,ensemble_24h,,17.64,true,true,mean=11.6 worst=17.6 metno=16.82 mch=3.66 conferma=MET Norway
 2026-12-30T14:11:04Z,scarperia,forecast24h_emergency,20,18.13,29.29,ensemble_24h,,29.29,true,true,mean=18.1 worst=29.3 metno=21.76 mch=8.88 conferma=MET Norway
 2026-12-30T22:31:18Z,ruspino,storm_on_area,7.0,3.74,8.32,SRI,2026-12-30T22:20:00Z,,true,true,cella su area
+2026-12-30T23:01:17Z,ruspino,storm_cleared,7.0,1.12,2.58,SRI,2026-12-30T22:50:00Z,,true,true,"cella uscita dopo ~29min, caduti 4.224999904632568mm"
