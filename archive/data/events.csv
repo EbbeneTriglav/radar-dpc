@@ -950,3 +950,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-21T09:16:10Z,scarperia,storm_on_area,5.0,1.85,5.03,SRI,2026-12-21T09:00:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
 2026-12-21T10:06:27Z,scarperia,storm_on_area,5.0,2.16,5.63,SRI,2026-12-21T09:55:00Z,,true,true,cella su area
 2026-12-21T11:26:11Z,scarperia,storm_cleared,5.0,0.42,1.05,SRI,2026-12-21T11:15:00Z,,true,true,"cella uscita dopo ~79min, caduti 4.974999904632568mm"
+2026-12-30T08:56:01Z,scarperia,forecast24h_warning,10,7.35,12.24,ensemble_24h,,12.24,true,true,mean=7.3 worst=12.2 metno=12.27 mch=2.37 conferma=MET Norway
