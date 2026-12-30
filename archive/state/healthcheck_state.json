@@ -1,22 +1,20 @@
 {
   "archive": {
     "down": false,
-    "fail_count": 0,
-    "recovered_at": "2026-12-29T21:29:44.312987Z"
+    "fail_count": 0
   },
   "arpa": {
     "down": false,
     "fail_count": 0
   },
   "forecast": {
-    "down": true,
-    "fail_count": 2,
-    "since": "2026-12-29T21:29:44.313068Z"
+    "down": false,
+    "fail_count": 0,
+    "recovered_at": "2026-12-30T02:57:51.637311Z"
   },
   "monitor": {
     "down": false,
-    "fail_count": 0,
-    "recovered_at": "2026-12-29T21:29:44.312840Z"
+    "fail_count": 0
   },
   "monitor_run": {
     "down": false,
@@ -24,7 +22,6 @@
   },
   "nowcast": {
     "down": false,
-    "fail_count": 0,
-    "recovered_at": "2026-12-29T21:29:44.312939Z"
+    "fail_count": 0
   }
 }
