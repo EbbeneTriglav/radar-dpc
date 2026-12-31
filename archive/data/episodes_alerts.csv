@@ -1,4 +1,5 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+cepina_20261231T0435,2026-12-31T13:26:16Z,cepina,nowcast,nowcast_alarm,SRI,15.94,nowcast buffer=10km moto=SE/5.2kmh prob=28%
 cepina_20261231T0435,2026-12-31T10:06:04Z,cepina,storm,storm_on_area,SRI,10.06,catch-up: cella rilevata a posteriori +16min
 cepina_20261231T0435,2026-12-31T09:56:05Z,cepina,nowcast,nowcast_alarm,SRI,22.03,nowcast buffer=5km moto=N/3.5kmh prob=40%
 cepina_20261231T0435,2026-12-31T09:36:19Z,cepina,nowcast,nowcast_warning,SRI,10.06,nowcast buffer=5km moto=SE/7.5kmh prob=38%
