@@ -1,4 +1,10 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+scarperia_20261231T1650,2026-12-31T23:01:10Z,scarperia,nowcast,nowcast_warning,SRT1,15.40,nowcast buffer=10km moto=E/34.1kmh prob=14%
+scarperia_20261231T1650,2026-12-31T21:26:31Z,scarperia,storm,storm_on_area,SRI,6.46,cella su area
+cepina_20261231T0435,2026-12-31T17:26:09Z,cepina,storm,storm_on_area,SRI,8.62,catch-up: cella rilevata a posteriori +21min
+cepina_20261231T0435,2026-12-31T17:16:08Z,cepina,nowcast,nowcast_warning,SRI,13.18,nowcast buffer=5km moto=E/8.4kmh prob=4%
+cepina_20261231T0435,2026-12-31T17:16:08Z,cepina,nowcast,nowcast_alarm,SRI,17.92,nowcast buffer=10km moto=E/8.4kmh prob=4%
+cepina_20261231T0435,2026-12-31T17:16:08Z,cepina,storm,storm_on_area,SRI,8.62,cella su area
 cepina_20261231T0435,2026-12-31T13:26:16Z,cepina,nowcast,nowcast_alarm,SRI,15.94,nowcast buffer=10km moto=SE/5.2kmh prob=28%
 cepina_20261231T0435,2026-12-31T10:06:04Z,cepina,storm,storm_on_area,SRI,10.06,catch-up: cella rilevata a posteriori +16min
 cepina_20261231T0435,2026-12-31T09:56:05Z,cepina,nowcast,nowcast_alarm,SRI,22.03,nowcast buffer=5km moto=N/3.5kmh prob=40%
