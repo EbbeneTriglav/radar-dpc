@@ -967,3 +967,5 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-31T17:16:08Z,cepina,nowcast_warning,10,2.21,13.18,SRI,2026-12-31T17:05:00Z,,skipped,true,nowcast buffer=5km moto=E/8.4kmh prob=4%
 2026-12-31T17:16:08Z,cepina,nowcast_alarm,15,1.29,17.92,SRI,2026-12-31T17:05:00Z,,skipped,true,nowcast buffer=10km moto=E/8.4kmh prob=4%
 2026-12-31T17:16:08Z,cepina,storm_on_area,7.0,2.74,8.62,SRI,2026-12-31T17:05:00Z,,true,true,cella su area
+2026-12-31T17:26:09Z,cepina,storm_cleared,7.0,0.43,1.36,SRI,2026-12-31T17:15:00Z,,true,true,"cella uscita dopo ~10min, caduti 2.379999876022339mm"
+2026-12-31T17:26:09Z,cepina,storm_on_area,7.0,2.74,8.62,SRI,2026-12-31T17:05:00Z,,true,true,catch-up: cella rilevata a posteriori +21min
