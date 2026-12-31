@@ -1,5 +1,14 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+cepina_20261231T0435,2026-12-31T10:06:04Z,cepina,storm,storm_on_area,SRI,10.06,catch-up: cella rilevata a posteriori +16min
+cepina_20261231T0435,2026-12-31T09:56:05Z,cepina,nowcast,nowcast_alarm,SRI,22.03,nowcast buffer=5km moto=N/3.5kmh prob=40%
+cepina_20261231T0435,2026-12-31T09:36:19Z,cepina,nowcast,nowcast_warning,SRI,10.06,nowcast buffer=5km moto=SE/7.5kmh prob=38%
+scarperia_20261231T0255,2026-12-31T08:56:12Z,scarperia,storm,storm_on_area,SRI,5.26,cella su area dwell~138min
+ruspino_20261230T2110,2026-12-31T02:21:11Z,ruspino,monitor,persistent_warning,SRI_3h,,"pioggia persistente: cumulata mobile SRI media area 3h, copertura 100%"
+ruspino_20261230T2110,2026-12-31T00:01:08Z,ruspino,storm,storm_on_area,SRI,9.04,cella su area
 ruspino_20261230T2110,2026-12-30T22:31:18Z,ruspino,storm,storm_on_area,SRI,8.32,cella su area
+scarperia_20261231T0255,2026-12-30T14:11:04Z,scarperia,forecast,forecast24h_emergency,ensemble_24h,29.29,mean=18.1 worst=29.3 metno=21.76 mch=8.88 conferma=MET Norway
+scarperia_20261231T0255,2026-12-30T10:56:07Z,scarperia,forecast,forecast24h_alarm,ensemble_24h,17.64,mean=11.6 worst=17.6 metno=16.82 mch=3.66 conferma=MET Norway
+scarperia_20261231T0255,2026-12-30T08:56:01Z,scarperia,forecast,forecast24h_warning,ensemble_24h,12.24,mean=7.3 worst=12.2 metno=12.27 mch=2.37 conferma=MET Norway
 scarperia_20261220T2045,2026-12-21T10:06:27Z,scarperia,storm,storm_on_area,SRI,5.63,cella su area
 scarperia_20261220T2045,2026-12-21T09:16:10Z,scarperia,storm,storm_on_area,SRI,5.03,catch-up: cella rilevata a posteriori +16min
 scarperia_20261220T2045,2026-12-21T07:06:08Z,scarperia,storm,storm_on_area,SRI,7.78,cella su area
