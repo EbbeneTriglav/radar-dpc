@@ -973,3 +973,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2026-12-31T22:51:04Z,scarperia,storm_cleared,5.0,0.06,0.76,SRI,2026-12-31T22:40:00Z,,true,true,"cella uscita dopo ~84min, caduti 8.319999694824219mm"
 2026-12-31T23:01:10Z,scarperia,nowcast_warning,15,2.64,15.40,SRT1,2026-12-31T22:50:00Z,,skipped,true,nowcast buffer=10km moto=E/34.1kmh prob=14%
 2026-12-31T23:51:37Z,scarperia,forecast24h_warning,10,9.39,15.89,ensemble_24h,,15.89,true,true,mean=9.4 worst=15.9 metno=10.59 mch=13.55 conferma=MET Norway+MeteoSwiss
+2027-01-01T01:51:10Z,scarperia,forecast24h_alarm,15,15.33,24.85,ensemble_24h,,24.85,true,true,mean=15.3 worst=24.9 metno=16.32 mch=19.85 conferma=media ensemble+MET Norway+MeteoSwiss
