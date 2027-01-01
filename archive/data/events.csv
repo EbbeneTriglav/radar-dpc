@@ -978,3 +978,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2027-01-01T17:06:04Z,scarperia,forecast_warning,5,,,SRT1,,10.20,true,true,forecast 1h prossime 6h conferma MeteoSwiss (messaggio unico con 2 prodotti)
 2027-01-01T17:06:04Z,scarperia,forecast_warning,10,,,CUM3,,22.60,true,true,forecast 3h prossime 6h conferma MeteoSwiss (messaggio unico con 2 prodotti)
 2027-01-01T18:31:28Z,ruspino,storm_on_area,7.0,4.32,8.82,SRI,2027-01-01T18:15:00Z,,true,true,catch-up: cella rilevata a posteriori +16min
+2027-01-01T18:41:04Z,ruspino,storm_on_area,7.0,4.91,9.97,SRI,2027-01-01T18:30:00Z,,true,true,cella su area
