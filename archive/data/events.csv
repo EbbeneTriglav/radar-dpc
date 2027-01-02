@@ -982,3 +982,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2027-01-01T20:01:15Z,ruspino,storm_cleared,7.0,1.55,3.13,SRI,2027-01-01T19:50:00Z,,true,true,"cella uscita dopo ~80min, caduti 7.744999885559082mm"
 2027-01-01T22:21:03Z,scarperia,storm_on_area,5.0,2.36,5.20,SRI,2027-01-01T22:10:00Z,,true,true,cella su area
 2027-01-01T22:46:05Z,scarperia,warning,10,10.465,12.200,CUM3,2027-01-01T22:30:00Z,9.90,true,true,
+2027-01-02T00:16:03Z,scarperia,storm_cleared,5.0,0.89,2.14,SRI,2027-01-02T00:05:00Z,,true,true,"cella uscita dopo ~115min, caduti 6.404999732971191mm"
