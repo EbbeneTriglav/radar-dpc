@@ -987,3 +987,4 @@ event_timestamp_utc,area_name,level,threshold_mm,observed_mm_mean,observed_mm_ma
 2027-01-02T01:56:10Z,scarperia,storm_cleared,5.0,0.59,1.38,SRI,2027-01-02T01:45:00Z,,true,true,"cella uscita dopo ~80min, caduti 3.1649999618530273mm"
 2027-01-02T02:06:06Z,scarperia,storm_on_area,5.0,2.82,9.01,SRI,2027-01-02T01:55:00Z,,true,true,cella su area dwell~91min
 2027-01-02T03:11:03Z,scarperia,forecast_alarm,15,,,CUM3,,24.50,true,true,forecast 3h prossime 6h conferma MeteoSwiss
+2027-01-02T04:01:03Z,scarperia,forecast_emergency,20,,,CUM3,,24.90,true,true,forecast 3h prossime 6h conferma MeteoSwiss
