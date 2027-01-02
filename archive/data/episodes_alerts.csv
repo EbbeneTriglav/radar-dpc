@@ -1,4 +1,11 @@
 episode_id,event_timestamp_utc,area_name,class,level,product,observed_mm_max,note
+scarperia_20270101T1610,2027-01-02T08:46:05Z,scarperia,monitor,emergency,CUM3,22.245,
+scarperia_20270101T1610,2027-01-02T06:46:05Z,scarperia,monitor,alarm,CUM3,16.400,
+scarperia_20270101T1610,2027-01-02T05:51:31Z,scarperia,storm,storm_on_area,SRI,7.14,cella su area
+scarperia_20270101T1610,2027-01-02T04:01:03Z,scarperia,forecast,forecast_emergency,CUM3,,forecast 3h prossime 6h conferma MeteoSwiss
+scarperia_20270101T1610,2027-01-02T03:11:03Z,scarperia,forecast,forecast_alarm,CUM3,,forecast 3h prossime 6h conferma MeteoSwiss
+scarperia_20270101T1610,2027-01-02T02:06:06Z,scarperia,storm,storm_on_area,SRI,9.01,cella su area dwell~91min
+scarperia_20270101T1610,2027-01-02T00:36:04Z,scarperia,storm,storm_on_area,SRI,8.82,cella su area dwell~50min
 scarperia_20270101T1610,2027-01-01T22:46:05Z,scarperia,monitor,warning,CUM3,12.200,
 scarperia_20270101T1610,2027-01-01T22:21:03Z,scarperia,storm,storm_on_area,SRI,5.20,cella su area
 ruspino_20270101T1700,2027-01-01T18:41:04Z,ruspino,storm,storm_on_area,SRI,9.97,cella su area
