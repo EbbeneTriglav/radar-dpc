@@ -2,7 +2,7 @@
   "_cum3_available": true,
   "_forecast24h_last_run_utc": "2027-01-02T11:01:01Z",
   "_last_run_utc": "2026-05-27T14:34:48Z",
-  "_monitor_last_run_utc": "2027-01-02T12:21:06Z",
+  "_monitor_last_run_utc": "2027-01-02T12:36:25Z",
   "_nowcast_cum3_available": true,
   "_nowcast_last_run_utc": "2027-01-02T12:21:06Z",
   "_nowcast_sri_frames": 6,
@@ -15,14 +15,14 @@
       "max": 0.3,
       "mean": 0.072,
       "timestamp_utc": "2027-01-02T12:00:00Z",
-      "updated_at_utc": "2027-01-02T12:21:06Z"
+      "updated_at_utc": "2027-01-02T12:36:25Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2027-01-02T12:10:00Z",
-      "updated_at_utc": "2027-01-02T12:21:06Z"
+      "timestamp_utc": "2027-01-02T12:25:00Z",
+      "updated_at_utc": "2027-01-02T12:36:25Z"
     },
     "buffers": {
       "10km": {
@@ -46,13 +46,13 @@
       },
       "metno": {
         "max_1h": 0.5,
-        "max_3h": 1.2
+        "max_3h": 1.1
       },
       "openmeteo": {
         "max_1h": 0.7,
         "max_3h": 1.6
       },
-      "updated_at_utc": "2027-01-02T12:21:05Z"
+      "updated_at_utc": "2027-01-02T12:36:24Z"
     },
     "forecast_24h": {
       "mch_weighted": 2.25,
@@ -96,14 +96,14 @@
       "max": 2.824,
       "mean": 2.48,
       "timestamp_utc": "2027-01-02T12:00:00Z",
-      "updated_at_utc": "2027-01-02T12:21:04Z"
+      "updated_at_utc": "2027-01-02T12:36:22Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2027-01-02T12:10:00Z",
-      "updated_at_utc": "2027-01-02T12:21:03Z"
+      "timestamp_utc": "2027-01-02T12:25:00Z",
+      "updated_at_utc": "2027-01-02T12:36:21Z"
     },
     "buffers": {
       "10km": {
@@ -126,14 +126,14 @@
         "max_3h": 0.5
       },
       "metno": {
-        "max_1h": 0.2,
-        "max_3h": 0.2
+        "max_1h": 0.0,
+        "max_3h": 0.0
       },
       "openmeteo": {
         "max_1h": 0.5,
         "max_3h": 0.7
       },
-      "updated_at_utc": "2027-01-02T12:21:01Z"
+      "updated_at_utc": "2027-01-02T12:36:19Z"
     },
     "forecast_24h": {
       "mch_weighted": 1.22,
@@ -179,16 +179,16 @@
     "CUM3": {
       "count": 13,
       "max": 20.8,
-      "mean": 17.815,
+      "mean": 17.825,
       "timestamp_utc": "2027-01-02T12:00:00Z",
-      "updated_at_utc": "2027-01-02T12:21:05Z"
+      "updated_at_utc": "2027-01-02T12:36:24Z"
     },
     "SRT1": {
       "count": 1,
       "max": 0.0,
       "mean": 0.0,
-      "timestamp_utc": "2027-01-02T12:10:00Z",
-      "updated_at_utc": "2027-01-02T12:21:05Z"
+      "timestamp_utc": "2027-01-02T12:25:00Z",
+      "updated_at_utc": "2027-01-02T12:36:23Z"
     },
     "buffers": {
       "10km": {
@@ -218,7 +218,7 @@
         "max_1h": 6.5,
         "max_3h": 15.7
       },
-      "updated_at_utc": "2027-01-02T12:21:04Z"
+      "updated_at_utc": "2027-01-02T12:36:23Z"
     },
     "forecast_24h": {
       "mch_weighted": 28.63,
